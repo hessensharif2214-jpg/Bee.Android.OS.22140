@@ -238,7 +238,7 @@
             border-radius: var(--radius-md);
             font-size: 0.9rem;
             display: flex;
-            justify-content: space-between;
+            justify-space: space-between;
             align-items: center;
             cursor: pointer;
             min-height: 46px;
@@ -510,7 +510,7 @@
             transition: background 0.1s;
             color: var(--text-main);
             display: flex;
-            justify-content: space-between;
+            justify-space: space-between;
             align-items: center;
             dir: rtl;
             text-align: right;
@@ -910,7 +910,7 @@
         }
         .heart-btn {
             position: fixed;
-            top: 50vh; /* Changed from 16px to 50vh to match requested position */
+            top: 50vh;
             right: 16px;
             width: 46px;
             height: 46px;
@@ -950,7 +950,7 @@
             background: #2a0a0a;
         }
         @media (min-width: 768px) {
-            .heart-btn { top: 50vh; right: 16px; } /* Matches desktop layout */
+            .heart-btn { top: 50vh; right: 16px; }
         }
         .saved-a8-section {
             display: none;
@@ -1017,6 +1017,34 @@
             transition: background 0.15s;
         }
         .saved-a8-item .a8-value:active { background: rgba(255,204,0,0.1); }
+        .saved-a8-item .a2-detail {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.4px;
+            padding: 0 2px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+            cursor: default;
+        }
+        .saved-a8-item .a1-detail {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.4px;
+            padding: 0 2px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+            cursor: default;
+        }
         .saved-a8-item .a3-detail {
             font-size: 0.68rem;
             color: var(--text-muted);
@@ -1587,9 +1615,422 @@
         .clipboard-panel.clipboard-collapsed {
             display: none;
         }
+
+        /* ===== SAVED PAIRS SEARCH ===== */
+        .saved-pairs-search {
+            width: 100%;
+            min-height: 36px;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-control);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .saved-pairs-search::placeholder {
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+        .saved-pairs-search:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+
+        /* ===== DOWNLOAD HISTORY BUTTON & PAGE ===== */
+        .history-nav-btn {
+            background: var(--bg-control);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 8px;
+            padding: 0 10px;
+            height: 34px;
+            min-height: 34px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+            transition: background 0.15s, transform 0.12s;
+            -webkit-tap-highlight-color: transparent;
+            flex: 0 0 auto;
+            width: auto;
+            line-height: 1;
+        }
+        .history-nav-btn:active {
+            background: var(--bg-control-hover);
+            transform: scale(0.94);
+        }
+        .history-nav-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 9px;
+            background: var(--accent);
+            color: #111;
+            font-size: 0.62rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        #downloadHistoryPage {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-base);
+            z-index: 99990;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #downloadHistoryPage.open {
+            display: flex;
+        }
+        .dh-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 16px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .dh-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .dh-back-btn {
+            background: var(--bg-control);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 10px;
+            padding: 0 12px;
+            height: 38px;
+            min-height: 38px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: auto;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .dh-back-btn:active {
+            background: var(--bg-control-hover);
+            transform: scale(0.95);
+        }
+        .dh-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .dh-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+        .dh-clear-btn {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #ef4444;
+            border-radius: 10px;
+            padding: 0 12px;
+            height: 36px;
+            min-height: 36px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: auto;
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+        .dh-clear-btn:active {
+            background: rgba(239, 68, 68, 0.25);
+            transform: scale(0.95);
+        }
+        .dh-toolbar {
+            padding: 10px 16px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .dh-search-input {
+            width: 100%;
+            min-height: 38px;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-control);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            box-sizing: border-box;
+        }
+        .dh-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .dh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+            gap: 14px;
+        }
+        @media (min-width: 768px) {
+            .dh-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+        .dh-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        }
+        .dh-thumb-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #080807;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dh-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .dh-fmt-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(12, 12, 10, 0.85);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .dh-meta {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+        .dh-a8 {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--text-blue);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .dh-sub {
+            font-size: 0.72rem;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .dh-date {
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+        .dh-actions {
+            display: flex;
+            border-top: 1px solid var(--border);
+            background: var(--bg-control);
+        }
+        .dh-actions button {
+            flex: 1;
+            min-height: 36px;
+            height: 36px;
+            padding: 0 4px;
+            border: none;
+            border-right: 1px solid var(--border);
+            border-radius: 0;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .dh-actions button:last-child {
+            border-right: none;
+        }
+        .dh-actions button:active {
+            background: var(--bg-control-hover);
+        }
+        .dh-actions button.dh-del-btn {
+            color: #ef4444;
+        }
+        .dh-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 48px 20px;
+            font-size: 0.9rem;
+        }
+        #dhLightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            z-index: 99995;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #dhLightbox.open {
+            display: flex;
+        }
+        #dhLightbox img {
+            max-width: 100%;
+            max-height: calc(100vh - 110px);
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9);
+        }
+        .dh-lb-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .dh-lb-bar button {
+            width: auto;
+            min-height: 40px;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* ===== PASSWORD GATE ===== */
+        #passwordGate {
+            position: fixed;
+            inset: 0;
+            background: #0c0c0a;
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+        #passwordGate .gate-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 320px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        }
+        #passwordGate .gate-title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            text-align: center;
+            background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #passwordGate .gate-sub {
+            margin: 0;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        #passwordGate input[type="password"] {
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 0.3em;
+            padding: 14px 12px;
+        }
+        #passwordGate .gate-error {
+            font-size: 0.75rem;
+            color: #ef4444;
+            font-weight: 600;
+            text-align: center;
+            min-height: 16px;
+        }
+        #passwordGate button.gate-submit {
+            background: var(--accent);
+            border: none;
+            color: #111;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            min-height: 48px;
+        }
+        #passwordGate button.gate-submit:active {
+            background: #e6b800;
+            transform: scale(0.98);
+        }
+        #passwordGate .gate-logo {
+            width: 56px;
+            height: 56px;
+            align-self: center;
+        }
     </style>
 </head>
 <body>
+
+    <!-- PASSWORD GATE -->
+    <div id="passwordGate">
+        <div class="gate-card">
+            <svg class="gate-logo" viewBox="0 0 48 48" width="56" height="56" aria-label="Lock">
+                <rect x="10" y="20" width="28" height="20" rx="4" ry="4" fill="#FFCC00" stroke="#111" stroke-width="2"/>
+                <path d="M16 20 L16 14 C16 9 20 6 24 6 C28 6 32 9 32 14 L32 20" fill="none" stroke="#FFCC00" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="24" cy="30" r="3" fill="#111"/>
+                <rect x="22.5" y="30" width="3" height="6" rx="1.5" fill="#111"/>
+            </svg>
+            <h2 class="gate-title">Protected Access</h2>
+            <p class="gate-sub">Enter Your Registered Password For Access To   391862810
+          Hessen Sharif Shokry Beepay Basic Account (hessensharif2214@gmail.com)  </p>
+            <input type="password" id="passwordInput" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••">
+            <div class="gate-error" id="passwordError"></div>
+            <button class="gate-submit" id="passwordSubmitBtn">Unlock</button>
+        </div>
+    </div>
 
     <div id="workspace">
         <div class="preview-controls">
@@ -1618,6 +2059,7 @@
                 <h2>Payment Method</h2>
                 <div class="hint">Safe payment server from e&</div>
             </div>
+            <button class="history-nav-btn" id="openHistoryPageBtn" title="Downloaded images history"><span>History</span><span class="history-nav-badge" id="historyNavBadge">0</span></button>
             <button class="bg-toggle-btn" id="bgToggleBtn" title="Hide/Show background image">BG</button>
         </div>
 
@@ -1681,7 +2123,7 @@
 
         <div class="section-card saved-a8-section" id="savedA8Section">
             <div class="saved-a8-header">
-                <h3>♥ Saved A8</h3>
+                <h3 id="savedA8HeaderTitle">♥ Saved A8 (0)</h3>
                 <span class="hint" style="font-size:0.65rem;">tap A8 to copy</span>
             </div>
             <div class="saved-a8-list" id="savedA8List"></div>
@@ -1699,6 +2141,7 @@
                     <button id="savedPairsHideBtn" class="saved-pairs-hide-btn" title="Hide/Show saved pairs list">HIDE</button>
                 </div>
             </div>
+            <input type="text" id="savedPairsSearchInput" class="saved-pairs-search" placeholder="Search A8, A3, or A10..." autocomplete="off">
             <div class="saved-pairs-list" id="savedPairsList"></div>
             <div class="empty-saved-msg" id="emptyPairsMsg">No saved pairs yet. JPEG download saves them.</div>
         </div>
@@ -1748,13 +2191,16 @@
                             <button id="a9OptionsBtn" class="a9-opt-btn" title="A9 Options">⚙</button>
                             <div id="a9MenuDropdown" class="a9-menu-dropdown">
                                 <div class="a9-option-item" data-value="بدايتي للتمويل متناهي الصغر">بدايتي للتمويل متناهي الصغر</div>
+                                <div class="a9-option-item" data-value="خدمة دفع شركة انا المصرى">خدمة دفع شركة انا المصرى</div>
                                 <div class="a9-option-item" data-value="تمويلي للتمويل متناهي الصغر">تمويلي للتمويل متناهي الصغر</div>
                                 <div class="a9-option-item" data-value="سنده للتمويل متناهي الصغر">سنده للتمويل متناهي الصغر</div>
                                 <div class="a9-option-item" data-value="تنميه للتمويل متناهي الصغر">تنميه للتمويل متناهي الصغر</div>
                                 <div class="a9-option-item" data-value="كاش للتمويل متناهي الصغر">كاش للتمويل متناهي الصغر</div>
                                 <div class="a9-option-item" data-value="ارادة للتمويل متناهي الصغر">ارادة للتمويل متناهي الصغر</div>
-                                <div class="a9-option-item" data-value="الأهلي تمكين للتمويل متناهي الصغر">الأهلي تمكين للتمويل متناهي الصغر</div>
+                                <div class="a9-option-item" data-value="خدمة دفع الأهلي تمكين">خدمة دفع الأهلي تمكين</div>
                                 <div class="a9-option-item" data-value="معاك للتمويل متناهي الصغر">معاك للتمويل متناهي الصغر</div>
+                                <div class="a9-option-item" data-value="ريفي للتمويل متناهي الصغر">ريفي للتمويل متناهي الصغر</div>
+                                <div class="a9-option-item" data-value="ارزاق للتمويل متناهي الصغر">ارزاق للتمويل متناهي الصغر</div>
                             </div>
                         </div>
                         <button id="nextLayerBtn" class="select-all-btn" style="flex: 0 0 auto;">Next</button>
@@ -1877,6 +2323,10 @@
 
         <div class="section-card" style="margin-top:auto; padding-bottom: 24px;">
             <h3>Master Render Export</h3>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom: 4px;">
+                <input type="checkbox" id="skipSavePairsOnce" style="width:18px; height:18px; margin:0; cursor:pointer;">
+                <label for="skipSavePairsOnce" style="font-size:0.82rem; cursor:pointer; user-select:none; color:var(--text-muted);">Don't save pairs this time</label>
+            </div>
             <div class="row">
                 <button id="exportPng" class="secondary">PNG</button>
                 <button id="exportJpg" class="primary">JPEG Master</button>
@@ -1920,7 +2370,127 @@
         </div>
     </div>
 
+    <!-- DOWNLOAD HISTORY PAGE -->
+    <div id="downloadHistoryPage" aria-hidden="true">
+        <div class="dh-header">
+            <div class="dh-header-left">
+                <button class="dh-back-btn" id="closeHistoryPageBtn">← Back</button>
+                <div class="dh-title-wrap">
+                    <h2 class="dh-title">Download History</h2>
+                    <span class="history-nav-badge" id="dhPageCountBadge">0</span>
+                </div>
+            </div>
+            <button class="dh-clear-btn" id="dhClearAllBtn">Clear All</button>
+        </div>
+        <div class="dh-toolbar">
+            <input type="text" id="dhSearchInput" class="dh-search-input" placeholder="Search by A8 ID, Name, Amount, or Date..." autocomplete="off">
+        </div>
+        <div class="dh-body">
+            <div class="dh-grid" id="dhGrid"></div>
+            <div class="dh-empty" id="dhEmptyMsg">No downloaded images yet. Every PNG, JPEG, or Shared image will appear here automatically.</div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN PREVIEW LIGHTBOX -->
+    <div id="dhLightbox">
+        <img id="dhLightboxImg" src="" alt="Downloaded preview">
+        <div class="dh-lb-bar">
+            <button class="primary" id="dhLbDownloadBtn">Download</button>
+            <button class="secondary" id="dhLbShareBtn">Share</button>
+            <button class="secondary" id="dhLbCloseBtn">Close</button>
+        </div>
+    </div>
+
     <script>
+        // ========== PASSWORD GATE ==========
+        (function initPasswordGate() {
+            const GATE_PASSWORD = '451827';
+            const SESSION_KEY = 'bee72342368/unlocked';
+
+            const gate = document.getElementById('passwordGate');
+            const input = document.getElementById('passwordInput');
+            const errorEl = document.getElementById('passwordError');
+            const submitBtn = document.getElementById('passwordSubmitBtn');
+
+            // Already unlocked in this session → remove gate immediately.
+            let alreadyUnlocked = false;
+            try { alreadyUnlocked = sessionStorage.getItem(SESSION_KEY) === '1'; } catch(e) {}
+            if (alreadyUnlocked) {
+                if (gate) gate.remove();
+                return;
+            }
+
+            // Hide the page content behind the gate while locked.
+            document.body.style.overflow = 'hidden';
+
+            function focusAndSelectInput() {
+                try {
+                    input.focus();
+                    // Auto-select the input's text so typing replaces it immediately.
+                    input.select();
+                } catch(e) {}
+            }
+
+            function attemptUnlock() {
+                const value = (input.value || '').trim();
+                if (value === GATE_PASSWORD) {
+                    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch(e) {}
+                    if (gate) {
+                        gate.style.transition = 'opacity 0.3s ease';
+                        gate.style.opacity = '0';
+                        setTimeout(() => {
+                            gate.remove();
+                            document.body.style.overflow = '';
+                        }, 300);
+                    }
+                } else {
+                    errorEl.textContent = 'Incorrect password. Try again.';
+                    input.value = '';
+                    focusAndSelectInput();
+                    input.style.borderColor = '#ef4444';
+                    input.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.25)';
+                    setTimeout(() => {
+                        input.style.borderColor = '';
+                        input.style.boxShadow = '';
+                    }, 1200);
+                }
+            }
+
+            // Auto-unlock as soon as the correct password is typed.
+            input.addEventListener('input', () => {
+                const value = (input.value || '').trim();
+                if (value === GATE_PASSWORD) {
+                    attemptUnlock();
+                } else {
+                    // Clear any lingering error while the user is re-typing.
+                    if (errorEl.textContent) errorEl.textContent = '';
+                }
+            });
+
+            submitBtn.addEventListener('click', attemptUnlock);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    attemptUnlock();
+                }
+            });
+
+            // Auto-focus and auto-select the password input when the lock screen opens.
+            focusAndSelectInput();
+            setTimeout(focusAndSelectInput, 100);
+            setTimeout(focusAndSelectInput, 350);
+
+            // Re-focus + re-select if the page/tab becomes visible again while still locked.
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && document.body.contains(gate)) {
+                    focusAndSelectInput();
+                }
+            });
+            window.addEventListener('focus', () => {
+                if (document.body.contains(gate)) focusAndSelectInput();
+            });
+        })();
+
         const canvas = document.getElementById('imageCanvas');
         const ctx = canvas.getContext('2d', { alpha: false });
         const container = document.getElementById('canvasContainer');
@@ -2121,9 +2691,11 @@
                 showFlashMessage('No A8 value to save');
                 return;
             }
+            const a1 = getCurrentA1Value();
+            const a2 = getCurrentA2Value();
             const a3 = getCurrentA3Value();
             const a9 = getCurrentA9Value();
-            addSavedA8Value(a8, a3, a9);
+            addSavedA8Value(a8, a3, a9, a1, a2);
             if (btn) {
                 btn.classList.add('saved');
                 setTimeout(() => btn.classList.remove('saved'), 800);
@@ -2161,9 +2733,9 @@
             if (changed) saveSavedDataPairs(current);
         }
 
-        // Find layer by role (A3/A4/A8/A9/A10) using fixed indices.
+        // Find layer by role (A1/A2/A3/A4/A8/A9/A10) using fixed indices.
         function findLayerByRole(role) {
-            const roleToIndex = { 'A3': 2, 'A4': 3, 'A8': 7, 'A9': 8, 'A10': 9 };
+            const roleToIndex = { 'A1': 0, 'A2': 1, 'A3': 2, 'A4': 3, 'A8': 7, 'A9': 8, 'A10': 9 };
             const idx = roleToIndex[role];
             if (idx !== undefined && project.layers[idx]) return project.layers[idx];
             return null;
@@ -2205,6 +2777,29 @@
             renderSavedPairsList();
             console.log('Saved pair:', pair);
             return true;
+        }
+
+        // ========== A9 AHLI OFFSET (binary +20 right for خدمة دفع الأهلي تمكين) ==========
+        const A9_AHLI_VALUE = 'خدمة دفع الأهلي تمكين';
+
+        function syncA9AhliOffset() {
+            const a9Layer = project.layers[8];
+            if (!a9Layer) return;
+            const wantOffset = (a9Layer.text === A9_AHLI_VALUE);
+            const hasOffset = !!a9Layer.ahliOffsetApplied;
+            if (wantOffset === hasOffset) return; // no change
+            const stepMultiplier = isAndroid ? 5 : 1;
+            const shift = 20 * stepMultiplier;
+            const delta = wantOffset ? shift : -shift;
+            a9Layer.x += delta;
+            a9Layer.hiddenX += delta;
+            a9Layer.ahliOffsetApplied = wantOffset;
+            const el = document.getElementById(a9Layer.id);
+            if (el) {
+                positionElement(el, backgroundVisible ? a9Layer.x : a9Layer.hiddenX,
+                                      backgroundVisible ? a9Layer.y : a9Layer.hiddenY);
+            }
+            saveProject();
         }
 
         function applySavedDataPair(a8Value) {
@@ -2256,6 +2851,12 @@
                 }
             }
 
+            // Keep A9's +20 right offset in sync with its current text
+            syncA9AhliOffset();
+
+            // Apply strict auto-fit width logic for A10 only
+            applyA9A10StrictFit();
+
             updateAllFormulas();
             updateLayersList();
             saveProject();
@@ -2266,6 +2867,8 @@
             return true;
         }
 
+        let savedPairsSearchQuery = '';
+
         function renderSavedPairsList() {
             const listEl = document.getElementById('savedPairsList');
             const emptyMsg = document.getElementById('emptyPairsMsg');
@@ -2274,13 +2877,41 @@
             if (!listEl) return;
 
             const saved = loadSavedDataPairs();
-            const keys = Object.keys(saved).sort((a, b) => (saved[b].savedAt || 0) - (saved[a].savedAt || 0));
+            const allKeys = Object.keys(saved).sort((a, b) => (saved[b].savedAt || 0) - (saved[a].savedAt || 0));
 
-            if (countBadge) countBadge.textContent = String(keys.length);
+            if (countBadge) countBadge.textContent = String(allKeys.length);
+
+            if (allKeys.length === 0) {
+                listEl.innerHTML = '';
+                if (emptyMsg) {
+                    emptyMsg.textContent = 'No saved pairs yet. JPEG download saves them.';
+                    emptyMsg.style.display = 'block';
+                }
+                if (section) section.classList.add('visible');
+                return;
+            }
+
+            let keys = allKeys;
+            const q = (savedPairsSearchQuery || '').trim();
+            if (q) {
+                const normQ = normalizeArabic(q).toLowerCase();
+                keys = allKeys.filter(a8 => {
+                    const pair = saved[a8];
+                    const a8Match = normalizeArabic(String(a8)).toLowerCase().includes(normQ);
+                    const a3Match = pair && pair.a3 !== undefined && pair.a3 !== null &&
+                                    normalizeArabic(String(pair.a3)).toLowerCase().includes(normQ);
+                    const a10Match = pair && pair.a10 !== undefined && pair.a10 !== null &&
+                                     normalizeArabic(String(pair.a10)).toLowerCase().includes(normQ);
+                    return a8Match || a3Match || a10Match;
+                });
+            }
 
             if (keys.length === 0) {
                 listEl.innerHTML = '';
-                if (emptyMsg) emptyMsg.style.display = 'block';
+                if (emptyMsg) {
+                    emptyMsg.textContent = 'No matches found for "' + q + '".';
+                    emptyMsg.style.display = 'block';
+                }
                 if (section) section.classList.add('visible');
                 return;
             }
@@ -2758,6 +3389,22 @@
             try { localStorage.setItem(DL_COUNT_STORAGE_KEY, JSON.stringify(obj)); } catch(e) {}
         }
 
+        function getCurrentA1Value() {
+            const a1Layer = project.layers[0];
+            if (!a1Layer) return null;
+            const raw = (parseFormula(a1Layer.text) || '').toString().trim();
+            if (!raw) return null;
+            return raw;
+        }
+
+        function getCurrentA2Value() {
+            const a2Layer = project.layers[1];
+            if (!a2Layer) return null;
+            const raw = (parseFormula(a2Layer.text) || '').toString().trim();
+            if (!raw) return null;
+            return raw;
+        }
+
         function getCurrentA8Value() {
             const a8Layer = project.layers[7];
             if (!a8Layer) return null;
@@ -2832,9 +3479,14 @@
             const listEl = document.getElementById('savedA8List');
             const emptyMsg = document.getElementById('emptySavedMsg');
             const section = document.getElementById('savedA8Section');
+            const headerTitle = document.getElementById('savedA8HeaderTitle');
             if (!listEl) return;
 
             const saved = loadSavedA8Values();
+            if (headerTitle) {
+                headerTitle.textContent = `♥ Saved A8 (${saved.length})`;
+            }
+
             if (saved.length === 0) {
                 listEl.innerHTML = '';
                 if (emptyMsg) emptyMsg.style.display = 'block';
@@ -2850,6 +3502,12 @@
                 itemEl.className = 'saved-a8-item';
                 itemEl.dataset.index = index;
 
+                const a1Text = (item.a1 !== undefined && item.a1 !== null && String(item.a1).trim() !== '')
+                    ? String(item.a1)
+                    : '—';
+                const a2Text = (item.a2 !== undefined && item.a2 !== null && String(item.a2).trim() !== '')
+                    ? String(item.a2)
+                    : '—';
                 const a3Text = (item.a3 !== undefined && item.a3 !== null && String(item.a3).trim() !== '')
                     ? String(item.a3)
                     : '—';
@@ -2860,6 +3518,8 @@
                 itemEl.innerHTML = `
                     <div class="a8-value-col">
                         <span class="a8-value" title="Tap to copy">${escapeHtml(item.value)}</span>
+                        <span class="a1-detail" title="A1 detail (read-only)">A1: ${escapeHtml(a1Text)}</span>
+                        <span class="a2-detail" title="A2 detail (read-only)">A2: ${escapeHtml(a2Text)}</span>
                         <span class="a3-detail" title="A3 detail (read-only)">A3: ${escapeHtml(a3Text)}</span>
                         <span class="a9-detail" title="A9 detail (read-only)">A9: ${escapeHtml(a9Text)}</span>
                     </div>
@@ -2877,7 +3537,7 @@
                 });
                 itemEl.querySelector('.remove-btn').addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const confirmed = window.confirm('Delete this saved A8 entry?\n\n' + item.value + (a3Text !== '—' ? '\nA3: ' + a3Text : '') + (a9Text !== '—' ? '\nA9: ' + a9Text : ''));
+                    const confirmed = window.confirm('Delete this saved A8 entry?\n\n' + item.value + (a1Text !== '—' ? '\nA1: ' + a1Text : '') + (a2Text !== '—' ? '\nA2: ' + a2Text : '') + (a3Text !== '—' ? '\nA3: ' + a3Text : '') + (a9Text !== '—' ? '\nA9: ' + a9Text : ''));
                     if (!confirmed) return;
                     vibrateStrong();
                     const current = loadSavedA8Values();
@@ -2913,10 +3573,12 @@
             }
         }
 
-        function addSavedA8Value(value, a3Value, a9Value) {
+        function addSavedA8Value(value, a3Value, a9Value, a1Value, a2Value) {
             if (!value || typeof value !== 'string') return;
             const clean = value.trim();
             if (!clean) return;
+            const cleanA1 = (a1Value !== undefined && a1Value !== null) ? String(a1Value).trim() : '';
+            const cleanA2 = (a2Value !== undefined && a2Value !== null) ? String(a2Value).trim() : '';
             const cleanA3 = (a3Value !== undefined && a3Value !== null) ? String(a3Value).trim() : '';
             const cleanA9 = (a9Value !== undefined && a9Value !== null) ? String(a9Value).trim() : '';
             const saved = loadSavedA8Values();
@@ -2924,7 +3586,7 @@
                 showFlashMessage('Already saved');
                 return;
             }
-            saved.unshift({ value: clean, a3: cleanA3, a9: cleanA9 });
+            saved.unshift({ value: clean, a1: cleanA1, a2: cleanA2, a3: cleanA3, a9: cleanA9 });
             saveSavedA8Values(saved);
             renderSavedA8List();
             showFlashMessage('A8 saved');
@@ -2933,15 +3595,20 @@
         const A9_TARGET_VALUE_1 = 'بدايتي للتمويل متناهي الصغر';
         const A9_TARGET_VALUE_2 = 'تمويلي للتمويل متناهي الصغر';
         const A9_SANAD_VALUE = 'سنده للتمويل متناهي الصغر';
+        const A9_RIFFI_VALUE = 'ريفي للتمويل متناهي الصغر';
 
         // A9 options added in this version — A4 is derived from A3 brackets only.
+        // NOTE: 'كاش للتمويل متناهي الصغر' now has its own dedicated branch below (mirrors ريفي).
+        const A9_MAAK_VALUE = 'معاك للتمويل متناهي الصغر';
+
         const A9_NEW_BRACKET_OPTIONS = [
-            'كاش للتمويل متناهي الصغر',
             'ارادة للتمويل متناهي الصغر',
-            'الأهلي تمكين للتمويل متناهي الصغر',
-            'معاك للتمويل متناهي الصغر',
-            'تنميه للتمويل متناهي الصغر'
+            'خدمة دفع الأهلي تمكين'
         ];
+
+        const A9_CASH_VALUE = 'كاش للتمويل متناهي الصغر';
+        const A9_ARZAQ_VALUE = 'ارزاق للتمويل متناهي الصغر';
+        const A9_TANMEYA_VALUE = 'تنميه للتمويل متناهي الصغر';
 
         function applyA4Rule() {
             const a9Layer = project.layers[8];
@@ -2951,40 +3618,70 @@
             if (!a9Layer || !a3Layer || !a4Layer) return false;
 
             const a9Text = (parseFormula(a9Layer.text) || '').toString().trim();
-            const a3Str = (parseFormula(a3Layer.text) || '').toString();
-            const a3Match = a3Str.match(/[-+]?[0-9]*\.?[0-9]+/);
-            if (!a3Match) return false;
-            const a3Num = parseFloat(a3Match[0]);
-            if (isNaN(a3Num)) return false;
-
             let a4Value = null;
 
-            if (a9Text === A9_TARGET_VALUE_1) {
-                if (a3Num < 1000) a4Value = '9';
-                else if (a3Num < 2000) a4Value = '13';
-                else if (a3Num < 5000) a4Value = '22';
-                else if (a3Num < 10000) a4Value = '26';
-                else a4Value = '42'; // > 10000 for بدايتي
-            } else if (a9Text === A9_TARGET_VALUE_2) {
-                if (a3Num < 1000) a4Value = '13';
-                else if (a3Num < 2000) a4Value = '20';
-                else if (a3Num < 5000) a4Value = '26';
-                else if (a3Num < 10000) a4Value = '32';
-                else a4Value = '52'; // > 10000 for تمويلي
-            } else if (a9Text === A9_SANAD_VALUE) {
-                if (a3Num < 1000) a4Value = '9';
-                else if (a3Num < 2000) a4Value = '14';
-                else if (a3Num < 5000) a4Value = '26';
-                else if (a3Num < 10000) a4Value = '32';
-                else a4Value = '48'; // >= 10000 (incl. < 20000) → 48
-            } else if (A9_NEW_BRACKET_OPTIONS.includes(a9Text)) {
-                if (a3Num < 1000) a4Value = '9';
-                else if (a3Num < 2000) a4Value = '14';
-                else if (a3Num < 5000) a4Value = '23';
-                else if (a3Num < 10000) a4Value = '26';
-                else a4Value = '42'; // >= 10000 (incl. < 20000) → 42
+            if (a9Text === A9_TANMEYA_VALUE) {
+                a4Value = '0';
             } else {
-                return false;
+                const a3Str = (parseFormula(a3Layer.text) || '').toString();
+                const a3Match = a3Str.match(/[-+]?[0-9]*\.?[0-9]+/);
+                if (!a3Match) return false;
+                const a3Num = parseFloat(a3Match[0]);
+                if (isNaN(a3Num)) return false;
+
+                if (a9Text === A9_TARGET_VALUE_1 || a9Text === 'خدمة دفع شركة انا المصرى') {
+                    if (a3Num < 1000) a4Value = '9';
+                    else if (a3Num < 2000) a4Value = '14';
+                    else if (a3Num < 5000) a4Value = '23';
+                    else if (a3Num < 10000) a4Value = '27';
+                    else if (a3Num < 20000) a4Value = '43';
+                    else a4Value = '43';
+                } else if (a9Text === A9_TARGET_VALUE_2) {
+                    if (a3Num < 1000) a4Value = '13';
+                    else if (a3Num < 2000) a4Value = '20';
+                    else if (a3Num < 5000) a4Value = '26';
+                    else if (a3Num < 10000) a4Value = '32';
+                    else a4Value = '52'; // > 10000 for تمويلي
+                } else if (a9Text === A9_SANAD_VALUE) {
+                    if (a3Num < 1000) a4Value = '9';
+                    else if (a3Num < 2000) a4Value = '14';
+                    else if (a3Num < 5000) a4Value = '26';
+                    else if (a3Num < 10000) a4Value = '32';
+                    else a4Value = '48'; // >= 10000 (incl. < 20000) → 48
+                } else if (a9Text === A9_RIFFI_VALUE) {
+                    if (a3Num < 1000) a4Value = '14';
+                    else if (a3Num < 2000) a4Value = '22';
+                    else if (a3Num < 5000) a4Value = '30';
+                    else if (a3Num < 10000) a4Value = '34';
+                    else a4Value = '52'; // >= 10000 (incl. < 20000) → 52
+                } else if (a9Text === A9_CASH_VALUE) {
+                    if (a3Num < 1000) a4Value = '14';
+                    else if (a3Num < 2000) a4Value = '22';
+                    else if (a3Num < 5000) a4Value = '30';
+                    else if (a3Num < 10000) a4Value = '34';
+                    else a4Value = '52';
+                } else if (a9Text === A9_MAAK_VALUE) {
+                    if (a3Num < 1000) a4Value = '9';
+                    else if (a3Num < 2000) a4Value = '23';
+                    else if (a3Num < 5000) a4Value = '30';
+                    else if (a3Num < 10000) a4Value = '36';
+                    else a4Value = '52';
+                } else if (a9Text === A9_ARZAQ_VALUE) {
+                    if (a3Num < 1000) a4Value = '9';
+                    else if (a3Num < 2000) a4Value = '16';
+                    else if (a3Num < 5000) a4Value = '24';
+                    else if (a3Num < 10000) a4Value = '27';
+                    else if (a3Num < 20000) a4Value = '42';
+                    else a4Value = '42';
+                } else if (A9_NEW_BRACKET_OPTIONS.includes(a9Text)) {
+                    if (a3Num < 1000) a4Value = '9';
+                    else if (a3Num < 2000) a4Value = '14';
+                    else if (a3Num < 5000) a4Value = '23';
+                    else if (a3Num < 10000) a4Value = '26';
+                    else a4Value = '42'; // >= 10000 (incl. < 20000) → 42
+                } else {
+                    return false;
+                }
             }
 
             if (a4Value === null) return false;
@@ -3580,6 +4277,7 @@
                     if (selectedLayerId === a10Layer.id) {
                         document.getElementById('layerText').value = matchedName;
                     }
+                    applyA9A10StrictFit();
                     updateAllFormulas();
                     updateLayersList();
                     saveProject();
@@ -3854,8 +4552,14 @@
                 return false;
             }
 
+            // Apply strict auto-fit width logic for A10 only
+            applyA9A10StrictFit();
+
             updateAllFormulas();
             applyA4Rule();
+
+            // Keep A9's +20 right offset in sync with its current text
+            syncA9AhliOffset();
 
             const reassert = () => {
                 if (a8Layer && id)     { const el = document.getElementById(a8Layer.id);  if (el) el.innerText = String(id); }
@@ -4034,6 +4738,35 @@
             saveProject();
         }
 
+        function randomizeA6A7OnDownload() {
+            if (!project.layers || project.layers.length < 7) return;
+            const a6Layer = project.layers[5];
+            const a7Layer = project.layers[6];
+            if (a6Layer) {
+                const idx6 = Math.floor(Math.random() * A6_CYCLE_VALUES.length);
+                const newA6 = A6_CYCLE_VALUES[idx6];
+                a6Layer.text = newA6;
+                a6Layer.isInput = true;
+                delete a6Layer.formula;
+                delete a6Layer.isFormula;
+                const el6 = document.getElementById(a6Layer.id);
+                if (el6) el6.innerText = newA6;
+            }
+            if (a7Layer) {
+                const idx7 = Math.floor(Math.random() * A7_CYCLE_VALUES.length);
+                const newA7 = A7_CYCLE_VALUES[idx7];
+                a7Layer.text = newA7;
+                a7Layer.isInput = true;
+                delete a7Layer.formula;
+                delete a7Layer.isFormula;
+                const el7 = document.getElementById(a7Layer.id);
+                if (el7) el7.innerText = newA7;
+            }
+            updateAllFormulas();
+            updateLayersList();
+            saveProject();
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             loadHeartButtonPosition();
             loadBgVisibility();
@@ -4053,6 +4786,14 @@
             renderSavedA8List();
             renderSavedPairsList();
 
+            const searchInput = document.getElementById('savedPairsSearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    savedPairsSearchQuery = e.target.value || '';
+                    renderSavedPairsList();
+                });
+            }
+
             const expBtn = document.getElementById('exportPairsBtn');
             const impBtn = document.getElementById('importPairsBtn');
             const bakeBtn = document.getElementById('bakeIntoHtmlBtn');
@@ -4060,35 +4801,7 @@
             if (impBtn) impBtn.addEventListener('click', triggerImportPairs);
             if (bakeBtn) bakeBtn.addEventListener('click', bakeIntoHtml);
 
-            setInterval(cycleA6Values, 1000);
-            setInterval(cycleA7Values, 3000);
-
-            setInterval(() => {
-                if (document.hidden) return; 
-                
-                [5, 6].forEach(idx => {
-                    const layer = project.layers[idx];
-                    if (!layer) return;
-                    if (layer.hiddenOnly) return;
-                    if (layer.isInput) return;
-                    if (layer.text && layer.text.startsWith('=')) return;
-                    if (layer.text && /^=/.test(layer.text.trim())) return;
-                    
-                    const str = layer.text;
-                    const hasNumbers = /\d+/.test(str);
-                    if (hasNumbers) {
-                        layer.text = str.replace(/\d+/g, m => Math.round(parseInt(m, 10) + 30));
-                    } else {
-                        const parsed = parseFloat(str);
-                        if (!isNaN(parsed)) layer.text = Math.round(parsed + 30).toString();
-                    }
-                });
-                updateAllFormulas();
-                const activeIdx = project.layers.findIndex(l => l.id === selectedLayerId);
-                if ((activeIdx === 5 || activeIdx === 6) && document.getElementById('layerText')) {
-                    document.getElementById('layerText').value = project.layers[activeIdx].text;
-                }
-            }, 1000);
+            // Timers removed: A6/A7 now change only on download (random pick).
 
             document.getElementById('multiSelectToggleBtn').addEventListener('click', (e) => {
                 e.preventDefault();
@@ -4145,7 +4858,18 @@
                     if (typeof layer.hiddenX !== 'number') layer.hiddenX = layer.x;
                     if (typeof layer.hiddenY !== 'number') layer.hiddenY = layer.y;
                     if (typeof layer.hiddenOnly !== 'boolean') layer.hiddenOnly = false;
+                    // Init A9 ahli offset flag WITHOUT moving the layer (no jump on load)
+                    if (typeof layer.ahliOffsetApplied !== 'boolean') {
+                        layer.ahliOffsetApplied = false;
+                    }
                 });
+                // For A9, sync flag to current text but do NOT move the layer on load
+                const a9L = project.layers[8];
+                if (a9L && a9L.text === A9_AHLI_VALUE) {
+                    a9L.ahliOffsetApplied = true;
+                } else if (a9L) {
+                    a9L.ahliOffsetApplied = false;
+                }
                 document.getElementById('inspector').style.display = 'none';
                 selectedLayerId = null;
                 multiSelectedIds.clear();
@@ -4154,6 +4878,7 @@
                     baseImgObj.onload = () => {
                         renderCanvas();
                         rebuildHTMLLayers();
+                        applyA9A10StrictFit();
                         updateAllFormulas();
                         ensureMaskRulerExists();
                         ensureTotalLabelExists();
@@ -4164,6 +4889,7 @@
                 } else {
                     renderCanvas();
                     rebuildHTMLLayers();
+                    applyA9A10StrictFit();
                     updateAllFormulas();
                     ensureMaskRulerExists();
                     ensureTotalLabelExists();
@@ -4246,6 +4972,7 @@
                     if (maskRulerY != null && maskRulerY > baseImgObj.height) maskRulerY = baseImgObj.height / 2;
                     renderCanvas();
                     rebuildHTMLLayers();
+                    applyA9A10StrictFit();
                     updateAllFormulas();
                     ensureMaskRulerExists();
                     applyAppBorderAndShine();
@@ -4385,7 +5112,8 @@
                 font: selectEl.value,
                 letterSpacing: 0, 
                 lineHeight: 1.2,
-                hiddenOnly: !!hiddenOnly
+                hiddenOnly: !!hiddenOnly,
+                ahliOffsetApplied: false
             };
             project.layers.push(newLayer);
             createHTMLLayer(newLayer);
@@ -4470,6 +5198,37 @@
                 if (el) el.innerText = parseFormula(layer.text);
             });
             updateTotalLabel();
+        }
+
+        function applyA9A10StrictFit() {
+            // A9 auto-shrink is disabled — only A10 is auto-shrunk.
+            const indices = [9];
+            indices.forEach(idx => {
+                const layer = project.layers[idx];
+                if (!layer) return;
+                const el = document.getElementById(layer.id);
+                if (!el) return;
+
+                // Force white-space nowrap to measure properly
+                el.style.whiteSpace = 'nowrap';
+                
+                // Get current width
+                const currentWidth = el.offsetWidth;
+                if (currentWidth === 0) return; // ignore if hidden or not rendered
+
+                let maxWidth = 0;
+                if (idx === 9) {
+                    maxWidth = canvas.width * 0.35; // A10 max width
+                }
+
+                // If the text is wider than the max width, shrink the font size
+                if (currentWidth > maxWidth && maxWidth > 0) {
+                    const ratio = maxWidth / currentWidth;
+                    const newSize = Math.floor(layer.size * ratio);
+                    layer.size = newSize;
+                    el.style.fontSize = getScaledSize(newSize) + 'px';
+                }
+            });
         }
 
         const handleMove = (clientX, clientY, isTouch = false) => {
@@ -4599,6 +5358,35 @@
             if (layer && el) {
                 const newText = textInput.value;
                 const oldText = layer.text;
+                const oldSize = layer.size;
+                const newSize = parseInt(document.getElementById('layerSize').value) || 20;
+
+                if (oldSize !== newSize) {
+                    // Anchor center point to keep position visually stable
+                    const scale = getScale();
+                    const prevW = el.offsetWidth;
+                    const prevH = el.offsetHeight;
+                    
+                    // Temporarily apply new size to measure
+                    el.style.fontSize = getScaledSize(newSize) + 'px';
+                    const newW = el.offsetWidth;
+                    const newH = el.offsetHeight;
+
+                    // Adjust x/y to keep center anchored
+                    const deltaW = (newW - prevW) / scale;
+                    const deltaH = (newH - prevH) / scale;
+
+                    if (backgroundVisible) {
+                        layer.x -= deltaW / 2;
+                        layer.y -= deltaH / 2;
+                    } else {
+                        layer.hiddenX -= deltaW / 2;
+                        layer.hiddenY -= deltaH / 2;
+                    }
+
+                    // Update element position immediately
+                    positionElement(el, backgroundVisible ? layer.x : layer.hiddenX, backgroundVisible ? layer.y : layer.hiddenY);
+                }
 
                 const inputIndices = [2, 7, 9];
                 const idx = project.layers.findIndex(l => l.id === selectedLayerId);
@@ -4607,7 +5395,7 @@
                 }
 
                 layer.text = newText;
-                layer.size = parseInt(document.getElementById('layerSize').value) || 20;
+                layer.size = newSize;
                 layer.color = document.getElementById('layerColor').value;
                 layer.bgColor = document.getElementById('layerBgColor').value;
                 layer.useBg = document.getElementById('useBgColor').checked;
@@ -4622,6 +5410,12 @@
                 el.style.backgroundColor = layer.useBg ? layer.bgColor : 'transparent';
                 el.style.fontWeight = layer.isBold ? 'bold' : 'normal';
                 el.style.letterSpacing = getScaledSize(layer.letterSpacing || 0) + 'px';
+                
+                // Apply strict fit for A10 if text changed
+                if (idx === 9 && oldText !== newText) {
+                    applyA9A10StrictFit();
+                }
+
                 updateAllFormulas(); 
                 saveProject();
                 const activeIdx = project.layers.findIndex(l => l.id === selectedLayerId);
@@ -4838,15 +5632,372 @@
             updateMultiSelectVisuals();
         }
 
-        function flattenAndDownload(format) {
-            if (format === 'jpg') {
-                const savedPair = saveCurrentDataPair();
-                if (savedPair) {
-                    console.log('JPEG download → saved data pair');
+
+        // ========== DOWNLOAD HISTORY (IndexedDB) ==========
+        const DH_DB_NAME = 'bee72342368_download_history_db';
+        const DH_STORE_NAME = 'downloads';
+        const DH_DB_VERSION = 1;
+        let _dhDbPromise = null;
+        let _dhActiveUrls = [];
+        let _dhCurrentLightboxItem = null;
+
+        function openDownloadHistoryDB() {
+            if (_dhDbPromise) return _dhDbPromise;
+            _dhDbPromise = new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB not supported'));
+                    return;
+                }
+                const req = indexedDB.open(DH_DB_NAME, DH_DB_VERSION);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(DH_STORE_NAME)) {
+                        const store = db.createObjectStore(DH_STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                        store.createIndex('createdAt', 'createdAt', { unique: false });
+                    }
+                };
+                req.onsuccess = (e) => resolve(e.target.result);
+                req.onerror = (e) => reject(e.target.error);
+            });
+            return _dhDbPromise;
+        }
+
+        function dataUrlToBlob(dataUrl) {
+            const parts = dataUrl.split(',');
+            const mimeMatch = parts[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+            const bstr = atob(parts[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) u8arr[n] = bstr.charCodeAt(n);
+            return new Blob([u8arr], { type: mime });
+        }
+
+        async function saveImageToDownloadHistory(blobOrDataUrl, format, fileName) {
+            try {
+                const db = await openDownloadHistoryDB();
+                const blob = (blobOrDataUrl instanceof Blob) ? blobOrDataUrl : dataUrlToBlob(blobOrDataUrl);
+                const grabVal = (idx) => {
+                    const l = project.layers && project.layers[idx];
+                    if (!l) return '';
+                    const v = (parseFormula(l.text) || '').toString().trim();
+                    return v === '[Syntax Error]' ? '' : v;
+                };
+                const record = {
+                    blob: blob,
+                    format: (format || 'jpg').toUpperCase(),
+                    fileName: fileName || `studio_render_${Date.now()}.${format || 'jpg'}`,
+                    createdAt: Date.now(),
+                    a8: grabVal(7),
+                    a3: grabVal(2),
+                    a9: grabVal(8),
+                    a10: grabVal(9)
+                };
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(DH_STORE_NAME, 'readwrite');
+                    tx.objectStore(DH_STORE_NAME).add(record);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = (e) => reject(e.target.error);
+                });
+                await updateDownloadHistoryBadge();
+            } catch (err) {
+                console.warn('Failed to save to download history:', err);
+            }
+        }
+
+        async function getAllDownloadHistoryItems() {
+            try {
+                const db = await openDownloadHistoryDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(DH_STORE_NAME, 'readonly');
+                    const req = tx.objectStore(DH_STORE_NAME).getAll();
+                    req.onsuccess = () => {
+                        const items = req.result || [];
+                        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        resolve(items);
+                    };
+                    req.onerror = (e) => reject(e.target.error);
+                });
+            } catch (err) {
+                console.warn('Failed to load download history:', err);
+                return [];
+            }
+        }
+
+        async function deleteDownloadHistoryItem(id) {
+            try {
+                const db = await openDownloadHistoryDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(DH_STORE_NAME, 'readwrite');
+                    tx.objectStore(DH_STORE_NAME).delete(id);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = (e) => reject(e.target.error);
+                });
+                await updateDownloadHistoryBadge();
+            } catch (err) {
+                console.warn('Failed to delete history item:', err);
+            }
+        }
+
+        async function clearAllDownloadHistory() {
+            try {
+                const db = await openDownloadHistoryDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(DH_STORE_NAME, 'readwrite');
+                    tx.objectStore(DH_STORE_NAME).clear();
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = (e) => reject(e.target.error);
+                });
+                await updateDownloadHistoryBadge();
+            } catch (err) {
+                console.warn('Failed to clear download history:', err);
+            }
+        }
+
+        async function updateDownloadHistoryBadge() {
+            try {
+                const db = await openDownloadHistoryDB();
+                const count = await new Promise((resolve, reject) => {
+                    const tx = db.transaction(DH_STORE_NAME, 'readonly');
+                    const req = tx.objectStore(DH_STORE_NAME).count();
+                    req.onsuccess = () => resolve(req.result || 0);
+                    req.onerror = (e) => reject(e.target.error);
+                });
+                const navBadge = document.getElementById('historyNavBadge');
+                const pageBadge = document.getElementById('dhPageCountBadge');
+                if (navBadge) navBadge.textContent = String(count);
+                if (pageBadge) pageBadge.textContent = String(count);
+            } catch (err) {}
+        }
+
+        function formatHistoryTimestamp(ts) {
+            const d = new Date(ts || Date.now());
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mi = String(d.getMinutes()).padStart(2, '0');
+            const ss = String(d.getSeconds()).padStart(2, '0');
+            return `${yyyy}/${mm}/${dd} ${hh}:${mi}:${ss}`;
+        }
+
+        function triggerHistoryItemDownload(item) {
+            if (!item || !item.blob) return;
+            const url = URL.createObjectURL(item.blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = item.fileName || `studio_render_${item.createdAt || Date.now()}.${(item.format || 'jpg').toLowerCase()}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showFlashMessage('Downloaded again');
+            vibrateOnDownload();
+        }
+
+        async function triggerHistoryItemShare(item) {
+            if (!item || !item.blob) return;
+            const ext = (item.format || 'png').toLowerCase();
+            const mime = item.blob.type || (ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'image/png');
+            const fileName = item.fileName || `studio_render_${item.createdAt || Date.now()}.${ext}`;
+            const file = new File([item.blob], fileName, { type: mime });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({ files: [file], title: 'Shared Image' });
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
                 }
             }
+            triggerHistoryItemDownload(item);
+        }
 
-            saveCurrentPair();
+        function openHistoryLightbox(item) {
+            if (!item || !item.blob) return;
+            const lb = document.getElementById('dhLightbox');
+            const img = document.getElementById('dhLightboxImg');
+            if (!lb || !img) return;
+            if (_dhCurrentLightboxItem && _dhCurrentLightboxItem._lbUrl) {
+                URL.revokeObjectURL(_dhCurrentLightboxItem._lbUrl);
+            }
+            const url = URL.createObjectURL(item.blob);
+            item._lbUrl = url;
+            _dhCurrentLightboxItem = item;
+            img.src = url;
+            lb.classList.add('open');
+        }
+
+        function closeHistoryLightbox() {
+            const lb = document.getElementById('dhLightbox');
+            const img = document.getElementById('dhLightboxImg');
+            if (lb) lb.classList.remove('open');
+            if (img) img.src = '';
+            if (_dhCurrentLightboxItem && _dhCurrentLightboxItem._lbUrl) {
+                URL.revokeObjectURL(_dhCurrentLightboxItem._lbUrl);
+                delete _dhCurrentLightboxItem._lbUrl;
+            }
+            _dhCurrentLightboxItem = null;
+        }
+
+        async function renderDownloadHistoryGrid() {
+            const grid = document.getElementById('dhGrid');
+            const emptyMsg = document.getElementById('dhEmptyMsg');
+            const searchInput = document.getElementById('dhSearchInput');
+            if (!grid) return;
+
+            _dhActiveUrls.forEach(u => URL.revokeObjectURL(u));
+            _dhActiveUrls = [];
+
+            const allItems = await getAllDownloadHistoryItems();
+            await updateDownloadHistoryBadge();
+
+            const q = searchInput ? (searchInput.value || '').trim() : '';
+            let items = allItems;
+            if (q) {
+                const normQ = normalizeArabic(q).toLowerCase();
+                items = allItems.filter(it => {
+                    const dateStr = formatHistoryTimestamp(it.createdAt);
+                    const haystack = normalizeArabic(
+                        `${it.a8 || ''} ${it.a3 || ''} ${it.a10 || ''} ${it.a9 || ''} ${dateStr} ${it.format || ''}`
+                    ).toLowerCase();
+                    return haystack.includes(normQ);
+                });
+            }
+
+            grid.innerHTML = '';
+            if (items.length === 0) {
+                if (emptyMsg) {
+                    emptyMsg.textContent = allItems.length === 0
+                        ? 'No downloaded images yet. Every PNG, JPEG, or Shared image will appear here automatically.'
+                        : 'No downloaded images match "' + q + '".';
+                    emptyMsg.style.display = 'block';
+                }
+                return;
+            }
+            if (emptyMsg) emptyMsg.style.display = 'none';
+
+            items.forEach(item => {
+                const url = URL.createObjectURL(item.blob);
+                _dhActiveUrls.push(url);
+
+                const card = document.createElement('div');
+                card.className = 'dh-card';
+
+                const dateStr = formatHistoryTimestamp(item.createdAt);
+                const a8Label = item.a8 ? item.a8 : 'No A8 ID';
+                const subParts = [];
+                if (item.a3) subParts.push(item.a3);
+                if (item.a10) subParts.push(item.a10);
+                const subLabel = subParts.length ? subParts.join(' · ') : (item.a9 || 'Rendered image');
+
+                card.innerHTML = `
+                    <div class="dh-thumb-wrap" title="Tap to view full screen">
+                        <span class="dh-fmt-badge">${escapeHtml(item.format || 'IMG')}</span>
+                        <img src="${url}" alt="${escapeHtml(a8Label)}" loading="lazy">
+                    </div>
+                    <div class="dh-meta">
+                        <div class="dh-a8" title="${escapeHtml(a8Label)}">${escapeHtml(a8Label)}</div>
+                        <div class="dh-sub" title="${escapeHtml(subLabel)}">${escapeHtml(subLabel)}</div>
+                        <div class="dh-date">${escapeHtml(dateStr)}</div>
+                    </div>
+                    <div class="dh-actions">
+                        <button class="dh-dl-btn" title="Download again">⬇ Save</button>
+                        <button class="dh-sh-btn" title="Share image">↗ Share</button>
+                        <button class="dh-del-btn" title="Delete from history">✕</button>
+                    </div>
+                `;
+
+                card.querySelector('.dh-thumb-wrap').addEventListener('click', () => openHistoryLightbox(item));
+                card.querySelector('.dh-dl-btn').addEventListener('click', () => triggerHistoryItemDownload(item));
+                card.querySelector('.dh-sh-btn').addEventListener('click', () => triggerHistoryItemShare(item));
+                card.querySelector('.dh-del-btn').addEventListener('click', async () => {
+                    if (!window.confirm('Delete this image from download history?')) return;
+                    vibrateStrong();
+                    await deleteDownloadHistoryItem(item.id);
+                    await renderDownloadHistoryGrid();
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openDownloadHistoryPage() {
+            const page = document.getElementById('downloadHistoryPage');
+            if (!page) return;
+            page.classList.add('open');
+            page.setAttribute('aria-hidden', 'false');
+            renderDownloadHistoryGrid();
+        }
+
+        function closeDownloadHistoryPage() {
+            const page = document.getElementById('downloadHistoryPage');
+            if (!page) return;
+            page.classList.remove('open');
+            page.setAttribute('aria-hidden', 'true');
+            _dhActiveUrls.forEach(u => URL.revokeObjectURL(u));
+            _dhActiveUrls = [];
+        }
+
+        (function initDownloadHistoryUI() {
+            const openBtn = document.getElementById('openHistoryPageBtn');
+            const closeBtn = document.getElementById('closeHistoryPageBtn');
+            const clearAllBtn = document.getElementById('dhClearAllBtn');
+            const searchInput = document.getElementById('dhSearchInput');
+            const lbCloseBtn = document.getElementById('dhLbCloseBtn');
+            const lbDownloadBtn = document.getElementById('dhLbDownloadBtn');
+            const lbShareBtn = document.getElementById('dhLbShareBtn');
+            const lb = document.getElementById('dhLightbox');
+
+            if (openBtn) openBtn.addEventListener('click', openDownloadHistoryPage);
+            if (closeBtn) closeBtn.addEventListener('click', closeDownloadHistoryPage);
+            if (clearAllBtn) {
+                clearAllBtn.addEventListener('click', async () => {
+                    if (!window.confirm('Delete ALL images in Download History? This cannot be undone.')) return;
+                    vibrateStrong();
+                    await clearAllDownloadHistory();
+                    await renderDownloadHistoryGrid();
+                });
+            }
+            if (searchInput) {
+                searchInput.addEventListener('input', () => renderDownloadHistoryGrid());
+            }
+            if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeHistoryLightbox);
+            if (lbDownloadBtn) {
+                lbDownloadBtn.addEventListener('click', () => {
+                    if (_dhCurrentLightboxItem) triggerHistoryItemDownload(_dhCurrentLightboxItem);
+                });
+            }
+            if (lbShareBtn) {
+                lbShareBtn.addEventListener('click', () => {
+                    if (_dhCurrentLightboxItem) triggerHistoryItemShare(_dhCurrentLightboxItem);
+                });
+            }
+            if (lb) {
+                lb.addEventListener('click', (e) => {
+                    if (e.target === lb) closeHistoryLightbox();
+                });
+            }
+            updateDownloadHistoryBadge();
+        })();
+
+        function flattenAndDownload(format) {
+            randomizeA6A7OnDownload();
+            const skipSaveCheckbox = document.getElementById('skipSavePairsOnce');
+            const skipSaveThisTime = skipSaveCheckbox && skipSaveCheckbox.checked;
+
+            if (!skipSaveThisTime) {
+                if (format === 'jpg') {
+                    const savedPair = saveCurrentDataPair();
+                    if (savedPair) {
+                        console.log('JPEG download → saved data pair');
+                    }
+                }
+                saveCurrentPair();
+            }
+
+            if (skipSaveCheckbox) {
+                skipSaveCheckbox.checked = false;
+            }
 
             if (project.bgImage && baseImgObj.width) {
                 canvas.width = baseImgObj.width;
@@ -4883,9 +6034,12 @@
                 }
             });
             const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+            const fileName = `studio_render_${Date.now()}.${format}`;
+            const dataUrl = canvas.toDataURL(mime, 0.95);
+            saveImageToDownloadHistory(dataUrl, format, fileName);
             const link = document.createElement('a');
-            link.download = `bee72342368/studio_render_${Date.now()}.${format}`;
-            link.href = canvas.toDataURL(mime, 0.95);
+            link.download = `bee72342368/${fileName}`;
+            link.href = dataUrl;
             link.click();
             renderCanvas();
             positionMaskRuler();
@@ -4901,6 +6055,7 @@
         }
 
         async function shareImage() {
+            randomizeA6A7OnDownload();
             saveCurrentPair();
 
             if (project.bgImage && baseImgObj.width) {
@@ -4943,7 +6098,9 @@
                 updateTotalLabel();
                 applyA9Shine();
                 if (!blob) return;
-                const file = new File([blob], `studio_render_${Date.now()}.png`, { type: 'image/png' });
+                const shareFileName = `studio_render_${Date.now()}.png`;
+                saveImageToDownloadHistory(blob, 'png', shareFileName);
+                const file = new File([blob], shareFileName, { type: 'image/png' });
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     try {
                         await navigator.share({ files: [file], title: 'Shared Image', text: 'Check out this image generated with Bee Project.' });
@@ -5041,6 +6198,7 @@
                     document.getElementById('layerText').style.fontFamily = selectedFont;
                 }
             }
+            applyA9A10StrictFit();
             saveProject();
             updateLayersList();
             const btn = this;
@@ -5062,6 +6220,13 @@
                     const a9El = document.getElementById(a9Layer.id);
                     if (a9El) a9El.innerText = selectedVal;
                     if (selectedLayerId === a9Layer.id) document.getElementById('layerText').value = selectedVal;
+
+                    // Apply the binary +20 right offset for خدمة دفع الأهلي تمكين
+                    // (and -20 left when leaving it to any other option).
+                    syncA9AhliOffset();
+
+                    applyA9A10StrictFit();
+                    
                     updateAllFormulas();
                     updateLayersList();
                     saveProject();
