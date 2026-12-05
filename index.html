@@ -2299,9 +2299,13 @@
         </div>
 
         <div id="inspector" class="section-card" style="display:none;">
-            <h3>Active Node Properties</h3>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+                <h3 style="margin:0;">Active Properties</h3>
+                <button type="button" class="layers-collapse-btn" id="inspectorControlsToggleBtn" title="Hide editing controls">HIDE</button>
+            </div>
+            <div id="inspectorControls">
             <div style="display:flex; flex-direction:column; gap:12px;">
-                
+                <div class="inspector-formatting-controls">
                 <div class="nudge-pad">
                     <div class="nudge-dpad">
                         <button class="nudge-btn nudge-up" id="nudgeUpBtn" data-dir="up" title="Move Up (hold to keep moving)">
@@ -2331,8 +2335,9 @@
                     </div>
                 </div>
 
+                </div><!-- /inspectorFormattingControls: hidden by HIDE -->
                 <div>
-                    <label style="font-size:0.75rem; display:block; margin-bottom:4px;">Content Expression</label>
+                    <label style="font-size:0.75rem; display:block; margin-bottom:4px;"></label>
                     <div style="display: flex; gap: 6px; align-items: flex-start; position: relative;">
                         <div class="suggestion-wrap">
                             <input type="text" id="layerText" autocomplete="off" placeholder="Enter Arabic name or expression..." style="flex:1;">
@@ -2358,10 +2363,10 @@
                         <button id="nextLayerBtn" class="select-all-btn" style="flex: 0 0 auto;">Next</button>
                     </div>
                     <div class="hint" style="margin-top: 5px;">
-                        Use text or expressions like `=TIME()`, `=DATE()`, or `=SUM(A1,A2)` — decimals allowed.
+                        
                     </div>
                 </div>
-                
+                <div class="inspector-formatting-controls">
                 <div>
                     <label style="font-size:0.75rem; display:block; margin-bottom:4px;">Creative Font Family</label>
                     <div class="font-action-row">
@@ -2459,6 +2464,7 @@
                     <button id="multiSelectAllBtn" title="Select all layers">Select All Layers</button>
                     <button id="multiSelectClearBtn" class="clear-all" title="Clear all multi-selections">Clear Selection</button>
                 </div>
+            </div>
             </div>
         </div>
 
@@ -4166,6 +4172,27 @@
 
         const sidebar = document.getElementById('sidebar');
 
+        // Hide/show formatting controls while keeping text entry, Select All, and Next visible.
+        (function initInspectorControlsToggle() {
+            const btn = document.getElementById('inspectorControlsToggleBtn');
+            const controls = document.querySelectorAll('.inspector-formatting-controls');
+            if (!btn || !controls.length) return;
+            const STORAGE_KEY = 'bee72342368/inspector_formatting_controls_hidden';
+            let hidden = false;
+            try { hidden = localStorage.getItem(STORAGE_KEY) === '1'; } catch(e) {}
+            const applyState = () => {
+                controls.forEach(control => { control.style.display = hidden ? 'none' : ''; });
+                btn.textContent = hidden ? 'SHOW' : 'HIDE';
+                btn.title = hidden ? 'Show formatting controls' : 'Hide formatting controls';
+            };
+            applyState();
+            btn.addEventListener('click', () => {
+                hidden = !hidden;
+                applyState();
+                try { localStorage.setItem(STORAGE_KEY, hidden ? '1' : '0'); } catch(e) {}
+            });
+        })();
+
         (function initBeeappToggle() {
             const btn = document.getElementById('beeappToggleBtn');
             const contents = document.getElementById('textEngineContents');
@@ -4358,9 +4385,57 @@
         })();
 
         document.getElementById('bgToggleBtn').addEventListener('click', () => {
-            backgroundVisible = !backgroundVisible;
+            // Require the same password used by the app's main password gate.
+            const BG_ACTION_PASSWORD = '451827';
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;';
+            const panel = document.createElement('form');
+            panel.style.cssText = 'width:min(340px,100%);background:#161612;border:1px solid #FFCC00;border-radius:14px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:12px;';
+            const heading = document.createElement('div');
+            heading.textContent = 'Enter app password';
+            heading.style.cssText = 'color:#FFCC00;font-weight:800;font-size:1rem;';
+            const passwordField = document.createElement('input');
+            passwordField.type = 'password';
+            passwordField.autocomplete = 'current-password';
+            passwordField.placeholder = 'Password';
+            passwordField.required = true;
+            passwordField.style.cssText = 'width:100%;box-sizing:border-box;background:#24241d;color:#f5f5f0;border:1px solid rgba(255,204,0,.35);border-radius:10px;padding:12px;font-size:1rem;';
+            const error = document.createElement('div');
+            error.style.cssText = 'color:#ef4444;font-size:.8rem;min-height:1em;';
+            const actions = document.createElement('div');
+            actions.style.cssText = 'display:flex;gap:8px;';
+            const cancel = document.createElement('button');
+            cancel.type = 'button';
+            cancel.textContent = 'Cancel';
+            cancel.className = 'secondary';
+            const confirm = document.createElement('button');
+            confirm.type = 'submit';
+            confirm.textContent = 'Unlock BG';
+            confirm.className = 'primary';
+            actions.append(cancel, confirm);
+            panel.append(heading, passwordField, error, actions);
+            overlay.appendChild(panel);
+            document.body.appendChild(overlay);
+            passwordField.focus();
 
-            project.layers.forEach(layer => {
+            const closePasswordPrompt = () => overlay.remove();
+            cancel.addEventListener('click', closePasswordPrompt);
+            overlay.addEventListener('click', (event) => {
+                if (event.target === overlay) closePasswordPrompt();
+            });
+            panel.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (passwordField.value !== BG_ACTION_PASSWORD) {
+                    error.textContent = 'Incorrect password. Please try again.';
+                    passwordField.value = '';
+                    passwordField.focus();
+                    return;
+                }
+                closePasswordPrompt();
+
+                backgroundVisible = !backgroundVisible;
+
+                project.layers.forEach(layer => {
                 if (!backgroundVisible) {
                     if (typeof layer.hiddenX !== 'number' || typeof layer.hiddenY !== 'number') {
                         layer.hiddenX = layer.x;
@@ -4380,7 +4455,8 @@
             updateTotalLabel();
             renderCanvas();
             saveProject();
-            positionMultiMoveDpad();
+                positionMultiMoveDpad();
+            });
         });
 
         const isAndroid = /Android/i.test(navigator.userAgent);
@@ -5376,34 +5452,39 @@
         }
 
         function applyA9A10StrictFit() {
-            // A9 auto-shrink is disabled — only A10 is auto-shrunk.
-            const indices = [9];
-            indices.forEach(idx => {
-                const layer = project.layers[idx];
-                if (!layer) return;
-                const el = document.getElementById(layer.id);
-                if (!el) return;
+            // A10 special rule: when the Arabic substring "عبد" appears at
+            // least twice (including inside attached names), set size to 60
+            // and shift left by thirteen normal desktop nudge steps (13 canvas px).
+            const layer = project.layers[9];
+            if (!layer) return;
+            const el = document.getElementById(layer.id);
+            if (!el) return;
 
-                // Force white-space nowrap to measure properly
-                el.style.whiteSpace = 'nowrap';
-                
-                // Get current width
-                const currentWidth = el.offsetWidth;
-                if (currentWidth === 0) return; // ignore if hidden or not rendered
+            const abdMatches = String(layer.text || '').match(/عبد/g) || [];
+            const hasRepeatedAbd = abdMatches.length >= 2;
 
-                let maxWidth = 0;
-                if (idx === 9) {
-                    maxWidth = canvas.width * 0.35; // A10 max width
+            if (hasRepeatedAbd && !layer.abdAutoAdjusted) {
+                layer.size = 60;
+                if (backgroundVisible) {
+                    layer.x -= 13;
+                    positionElement(el, layer.x, layer.y);
+                } else {
+                    layer.hiddenX -= 13;
+                    positionElement(el, layer.hiddenX, layer.hiddenY);
                 }
+                layer.abdAutoAdjusted = true;
+                const sizeInput = document.getElementById('layerSize');
+                const sizeSlider = document.getElementById('layerSizeSlider');
+                if (sizeInput) sizeInput.value = 60;
+                if (sizeSlider) sizeSlider.value = 60;
+                saveProject();
+            } else if (!hasRepeatedAbd) {
+                // Allow the rule to run again if the user later enters a
+                // different name containing two occurrences of "عبد".
+                layer.abdAutoAdjusted = false;
+            }
 
-                // If the text is wider than the max width, shrink the font size
-                if (currentWidth > maxWidth && maxWidth > 0) {
-                    const ratio = maxWidth / currentWidth;
-                    const newSize = Math.floor(layer.size * ratio);
-                    layer.size = newSize;
-                    el.style.fontSize = getScaledSize(newSize) + 'px';
-                }
-            });
+            el.style.fontSize = getScaledSize(layer.size) + 'px';
         }
 
         const handleMove = (clientX, clientY, isTouch = false) => {
