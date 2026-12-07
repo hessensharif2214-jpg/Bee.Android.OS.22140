@@ -5444,6 +5444,10 @@
         }
 
         function updateAllFormulas() {
+            // A5 is always the live total of A3 + A4.
+            if (project.layers[A5_INDEX] && project.layers[2] && project.layers[3]) {
+                project.layers[A5_INDEX].text = '=SUM(A3,A4)';
+            }
             project.layers.forEach(layer => {
                 const el = document.getElementById(layer.id);
                 if (el) el.innerText = parseFormula(layer.text);
@@ -5452,9 +5456,8 @@
         }
 
         function applyA9A10StrictFit() {
-            // A10 special rule: when the Arabic substring "عبد" appears at
-            // least twice (including inside attached names), set size to 60
-            // and shift left by thirteen normal desktop nudge steps (13 canvas px).
+            // Keep the existing A10 repeated-"عبد" behavior, including its
+            // 13px left shift, and combine it with the four-Arabic-word rule.
             const layer = project.layers[9];
             if (!layer) return;
             const el = document.getElementById(layer.id);
@@ -5462,9 +5465,16 @@
 
             const abdMatches = String(layer.text || '').match(/عبد/g) || [];
             const hasRepeatedAbd = abdMatches.length >= 2;
+            const arabicWords = String(layer.text || '').match(/[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FF]+/g) || [];
+            const hasFourArabicWords = arabicWords.length >= 4;
+
+            // Remember the size from before either automatic rule takes over.
+            if ((hasRepeatedAbd || hasFourArabicWords) &&
+                typeof layer.a10AutoBaseSize !== 'number') {
+                layer.a10AutoBaseSize = layer.size;
+            }
 
             if (hasRepeatedAbd && !layer.abdAutoAdjusted) {
-                layer.size = 60;
                 if (backgroundVisible) {
                     layer.x -= 13;
                     positionElement(el, layer.x, layer.y);
@@ -5473,18 +5483,30 @@
                     positionElement(el, layer.hiddenX, layer.hiddenY);
                 }
                 layer.abdAutoAdjusted = true;
-                const sizeInput = document.getElementById('layerSize');
-                const sizeSlider = document.getElementById('layerSizeSlider');
-                if (sizeInput) sizeInput.value = 60;
-                if (sizeSlider) sizeSlider.value = 60;
                 saveProject();
             } else if (!hasRepeatedAbd) {
-                // Allow the rule to run again if the user later enters a
-                // different name containing two occurrences of "عبد".
+                // Allow the original repeated-"عبد" rule to run again later.
                 layer.abdAutoAdjusted = false;
             }
 
+            // Four or more Arabic words take priority for font size (55px).
+            // Otherwise, the legacy repeated-"عبد" rule keeps its 60px size.
+            if (hasFourArabicWords) {
+                layer.size = 55;
+            } else if (hasRepeatedAbd) {
+                layer.size = 60;
+            } else if (typeof layer.a10AutoBaseSize === 'number') {
+                layer.size = layer.a10AutoBaseSize;
+                delete layer.a10AutoBaseSize;
+            }
+
+            const sizeInput = document.getElementById('layerSize');
+            const sizeSlider = document.getElementById('layerSizeSlider');
+            if (sizeInput && document.activeElement !== sizeInput) sizeInput.value = layer.size;
+            if (sizeSlider) sizeSlider.value = layer.size;
             el.style.fontSize = getScaledSize(layer.size) + 'px';
+            updateLayersList();
+            updateTotalLabel();
         }
 
         const handleMove = (clientX, clientY, isTouch = false) => {
@@ -6518,3 +6540,4 @@
     </script>
 </body>
 </html>
+
