@@ -4101,6 +4101,14 @@
 
             applyA9Shine();
 
+            // A8 is locked to 108px in every visibility state.
+            const a8Layer = project.layers && project.layers[7];
+            if (a8Layer) {
+                a8Layer.size = 108;
+                const a8Element = document.getElementById(a8Layer.id);
+                if (a8Element) a8Element.style.fontSize = getScaledSize(108) + 'px';
+            }
+
             if (!backgroundVisible && project.layers[A5_INDEX]) {
                 const label = ensureTotalLabelExists();
                 label.classList.add('visible');
@@ -4433,6 +4441,8 @@
                 }
                 closePasswordPrompt();
 
+                // Keep A8 locked at exactly 108px when switching BG visibility.
+                const a8LayerForBgToggle = project.layers && project.layers[7];
                 backgroundVisible = !backgroundVisible;
 
                 project.layers.forEach(layer => {
@@ -4452,6 +4462,16 @@
             updateBgToggleButtonUI();
             saveBgVisibility();
             applyAppBorderAndShine();
+            // Re-apply the fixed A8 size after hidden-background styling.
+            if (a8LayerForBgToggle) {
+                a8LayerForBgToggle.size = 108;
+                const a8ElementAfterBgToggle = document.getElementById(a8LayerForBgToggle.id);
+                if (a8ElementAfterBgToggle) a8ElementAfterBgToggle.style.fontSize = getScaledSize(108) + 'px';
+                if (selectedLayerId === a8LayerForBgToggle.id) {
+                    document.getElementById('layerSize').value = 108;
+                    document.getElementById('layerSizeSlider').value = 108;
+                }
+            }
             updateTotalLabel();
             renderCanvas();
             saveProject();
@@ -5381,7 +5401,8 @@
             el.id = layer.id;
             el.className = 'text-layer';
             el.style.color = layer.color;
-            el.style.fontSize = getScaledSize(layer.size) + 'px';
+            if (layer === project.layers[7]) layer.size = 108;
+            el.style.fontSize = getScaledSize(layer === project.layers[7] ? 108 : layer.size) + 'px';
             el.style.fontFamily = layer.font;
             el.style.backgroundColor = (layer.useBg) ? layer.bgColor : 'transparent';
             el.style.letterSpacing = getScaledSize(layer.letterSpacing || 0) + 'px';
@@ -5586,13 +5607,19 @@
             if(el) el.classList.add('active');
             const layer = project.layers.find(l => l.id === id);
             if (layer) {
+                const layerIndex = project.layers.findIndex(l => l.id === id);
+                if (layerIndex === 7) layer.size = 108;
+                const sizeInput = document.getElementById('layerSize');
+                const sizeSlider = document.getElementById('layerSizeSlider');
+                sizeInput.disabled = layerIndex === 7;
+                sizeSlider.disabled = layerIndex === 7;
                 const textInput = document.getElementById('layerText');
                 document.getElementById('inspector').style.display = 'block';
                 textInput.value = layer.text;
                 textInput.style.fontFamily = layer.font;
                 textInput.style.fontWeight = layer.isBold ? 'bold' : 'normal';
-                document.getElementById('layerSize').value = layer.size;
-                document.getElementById('layerSizeSlider').value = layer.size;
+                document.getElementById('layerSize').value = layerIndex === 7 ? 108 : layer.size;
+                document.getElementById('layerSizeSlider').value = layerIndex === 7 ? 108 : layer.size;
                 document.getElementById('layerColor').value = layer.color;
                 document.getElementById('layerBgColor').value = layer.bgColor || '#000000';
                 document.getElementById('useBgColor').checked = !!layer.useBg;
@@ -5637,7 +5664,11 @@
                 const newText = textInput.value;
                 const oldText = layer.text;
                 const oldSize = layer.size;
-                const newSize = parseInt(document.getElementById('layerSize').value) || 20;
+                const idx = project.layers.findIndex(l => l.id === selectedLayerId);
+                // A8 is permanently fixed at 108px; other layers retain normal sizing.
+                const newSize = idx === 7
+                    ? 108
+                    : (parseInt(document.getElementById('layerSize').value) || 20);
 
                 if (oldSize !== newSize) {
                     // Anchor center point to keep position visually stable
@@ -5667,7 +5698,6 @@
                 }
 
                 const inputIndices = [2, 7, 9];
-                const idx = project.layers.findIndex(l => l.id === selectedLayerId);
                 if (inputIndices.includes(idx)) {
                     layer.isInput = true;
                 }
@@ -6540,4 +6570,3 @@
     </script>
 </body>
 </html>
-
