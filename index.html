@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -5503,24 +5503,32 @@
             updateTotalLabel();
         }
 
-        // Speak a female-voiced prompt after the user finishes entering A10 text.
-        // Volume is set to the browser maximum (1.0); device volume still applies.
+        // Speak the same female-voiced prompt after A10 is updated, including
+        // when the customer name is entered in Arabic. The spoken prompt stays
+        // English: "Please wait, processing."
         let a10PleaseWaitTimer = null;
+        let a10VoiceRetryTimer = null;
         function scheduleA10PleaseWaitSound() {
             clearTimeout(a10PleaseWaitTimer);
+            clearTimeout(a10VoiceRetryTimer);
             a10PleaseWaitTimer = setTimeout(() => {
                 if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
 
+                const a10Layer = project.layers[9];
+                const a10Text = String(a10Layer && a10Layer.text || '').trim();
+                // Do not speak for an empty A10 field. Arabic and English names
+                // are both accepted; Arabic input does not change the prompt.
+                if (!a10Text) return;
+
                 const speakA10Prompt = () => {
                     const utterance = new SpeechSynthesisUtterance('Please wait, processing.');
+                    utterance.lang = 'en-US';
                     utterance.volume = 1;
                     utterance.rate = 0.9;
                     utterance.pitch = 1.08;
 
                     const voices = window.speechSynthesis.getVoices();
                     const englishVoices = voices.filter(voice => /^en([_-]|$)/i.test(voice.lang || ''));
-                    // Prefer explicitly female voices and never deliberately select
-                    // a voice whose name is identified as male.
                     const femaleHint = /female|woman|samantha|victoria|karen|zira|aria|jenny|susan|libby|siri|ava|hazel|sonia|tessa|moira|fiona|catherine|allison|joanna|kendra|kimberly|salli|ivy|emma|olivia|natasha/i;
                     const maleHint = /male|man|david|mark|guy|daniel|james|george|ryan|fred|alexander|thomas|christopher|matthew/i;
                     const preferredVoice = englishVoices.find(voice => femaleHint.test(voice.name || '')) ||
@@ -5531,20 +5539,19 @@
                     window.speechSynthesis.speak(utterance);
                 };
 
-                // Some browsers populate their voice list asynchronously.
+                // Android/Chrome may populate installed TTS voices after page load.
                 if (window.speechSynthesis.getVoices().length) {
                     speakA10Prompt();
                 } else {
-                    const previousHandler = window.speechSynthesis.onvoiceschanged;
                     let handled = false;
                     const runOnce = () => {
                         if (handled) return;
                         handled = true;
-                        window.speechSynthesis.onvoiceschanged = previousHandler || null;
+                        window.speechSynthesis.removeEventListener('voiceschanged', runOnce);
                         speakA10Prompt();
                     };
-                    window.speechSynthesis.onvoiceschanged = runOnce;
-                    setTimeout(runOnce, 700);
+                    window.speechSynthesis.addEventListener('voiceschanged', runOnce);
+                    a10VoiceRetryTimer = setTimeout(runOnce, 1000);
                 }
             }, 1200);
         }
