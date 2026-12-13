@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -5528,11 +5528,21 @@
                     utterance.pitch = 1.08;
 
                     const voices = window.speechSynthesis.getVoices();
-                    const englishVoices = voices.filter(voice => /^en([_-]|$)/i.test(voice.lang || ''));
+                    // Prefer the user's selected Microsoft Zira voice exactly.
+                    // This voice must be installed/enabled in the operating system/browser.
+                    const ziraVoice = voices.find(voice =>
+                        /microsoft\s+zira/i.test(voice.name || '') &&
+                        /^en[-_]US$/i.test(voice.lang || '')
+                    ) || voices.find(voice =>
+                        /microsoft\s+zira/i.test(voice.name || '')
+                    );
+                    const englishUSVoices = voices.filter(voice => /^en[-_]US$/i.test(voice.lang || ''));
                     const femaleHint = /female|woman|samantha|victoria|karen|zira|aria|jenny|susan|libby|siri|ava|hazel|sonia|tessa|moira|fiona|catherine|allison|joanna|kendra|kimberly|salli|ivy|emma|olivia|natasha/i;
                     const maleHint = /male|man|david|mark|guy|daniel|james|george|ryan|fred|alexander|thomas|christopher|matthew/i;
-                    const preferredVoice = englishVoices.find(voice => femaleHint.test(voice.name || '')) ||
-                        englishVoices.find(voice => !maleHint.test(voice.name || ''));
+                    const preferredVoice = ziraVoice ||
+                        englishUSVoices.find(voice => femaleHint.test(voice.name || '')) ||
+                        englishUSVoices.find(voice => !maleHint.test(voice.name || '')) ||
+                        voices.find(voice => /^en([_-]|$)/i.test(voice.lang || '') && femaleHint.test(voice.name || ''));
                     if (preferredVoice) utterance.voice = preferredVoice;
 
                     window.speechSynthesis.cancel();
