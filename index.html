@@ -2316,11 +2316,11 @@
 
         <div class="section-card saved-a8-section" id="savedA8Section">
             <div class="saved-a8-header">
-                <h3 id="savedA8HeaderTitle">♥ Saved A8 (0)</h3>
-                <span class="hint" style="font-size:0.65rem;">tap A8 to copy</span>
+                <h3 id="savedA8HeaderTitle"> عمليات تحت التنفيذ (0)</h3>
+                <span class="hint" style="font-size:0.65rem;">   بيان عمليات</span>
             </div>
             <div class="saved-a8-list" id="savedA8List"></div>
-            <div class="empty-saved-msg" id="emptySavedMsg">No saved A8 yet. Use the heart on the canvas.</div>
+            <div class="empty-saved-msg" id="emptySavedMsg"> هنا تظهر حالة العمليات التي تحت التنفيذ.</div>
         </div>
 
         <!-- Saved Data Pairs Section -->
@@ -2537,7 +2537,7 @@
 
     <button class="fast-scroll-btn fast-scroll-up" id="fastScrollUpBtn" title="Scroll Up Fast (hold to keep scrolling)">▲</button>
     <button class="fast-scroll-btn fast-scroll-down" id="fastScrollDownBtn" title="Scroll Down Fast (hold to keep scrolling)">▼</button>
-    <button class="jump-saved-btn" id="jumpToSavedBtn" title="Jump to Saved A8">♥</button>
+    <button class="jump-saved-btn" id="jumpToSavedBtn" title="Jump to عمليات تحت التنفيذ">♥</button>
 
     <div class="pr-confirm-overlay" id="prConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="prConfirmText">
         <div class="pr-confirm-box">
@@ -2929,7 +2929,9 @@
             const a2 = getCurrentA2Value();
             const a3 = getCurrentA3Value();
             const a9 = getCurrentA9Value();
-            addSavedA8Value(a8, a3, a9, a1, a2);
+            const a10Layer = project.layers[9];
+            const a10 = a10Layer ? (parseFormula(a10Layer.text) || '').toString().trim() : '';
+            addSavedA8Value(a8, a3, a9, a1, a2, a10);
             if (btn) {
                 btn.classList.add('saved');
                 setTimeout(() => btn.classList.remove('saved'), 800);
@@ -3721,7 +3723,7 @@
 
             const saved = loadSavedA8Values();
             if (headerTitle) {
-                headerTitle.textContent = `♥ Saved A8 (${saved.length})`;
+                headerTitle.textContent = ` عمليات تحت التنفيذ (${saved.length})`;
             }
 
             if (saved.length === 0) {
@@ -3751,6 +3753,9 @@
                 const a9Text = (item.a9 !== undefined && item.a9 !== null && String(item.a9).trim() !== '')
                     ? String(item.a9)
                     : '—';
+                const a10Text = (item.a10 !== undefined && item.a10 !== null && String(item.a10).trim() !== '')
+                    ? String(item.a10)
+                    : '—';
 
                 itemEl.innerHTML = `
                     <div class="a8-value-col">
@@ -3759,6 +3764,7 @@
                         <span class="a2-detail" title="A2 detail (read-only)">A2: ${escapeHtml(a2Text)}</span>
                         <span class="a3-detail" title="A3 detail (read-only)">A3: ${escapeHtml(a3Text)}</span>
                         <span class="a9-detail" title="A9 detail (read-only)">A9: ${escapeHtml(a9Text)}</span>
+                        <span class="a9-detail" title="A10 detail (read-only)">A10: ${escapeHtml(a10Text)}</span>
                     </div>
                     <div class="a8-actions">
                         <button class="copy-btn" title="Copy A8 value">📋</button>
@@ -3774,7 +3780,7 @@
                 });
                 itemEl.querySelector('.remove-btn').addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const confirmed = window.confirm('Delete this saved A8 entry?\n\n' + item.value + (a1Text !== '—' ? '\nA1: ' + a1Text : '') + (a2Text !== '—' ? '\nA2: ' + a2Text : '') + (a3Text !== '—' ? '\nA3: ' + a3Text : '') + (a9Text !== '—' ? '\nA9: ' + a9Text : ''));
+                    const confirmed = window.confirm('Delete this saved A8 entry?\n\n' + item.value + (a1Text !== '—' ? '\nA1: ' + a1Text : '') + (a2Text !== '—' ? '\nA2: ' + a2Text : '') + (a3Text !== '—' ? '\nA3: ' + a3Text : '') + (a9Text !== '—' ? '\nA9: ' + a9Text : '') + (a10Text !== '—' ? '\nA10: ' + a10Text : ''));
                     if (!confirmed) return;
                     vibrateStrong();
                     const current = loadSavedA8Values();
@@ -3810,7 +3816,7 @@
             }
         }
 
-        function addSavedA8Value(value, a3Value, a9Value, a1Value, a2Value) {
+        function addSavedA8Value(value, a3Value, a9Value, a1Value, a2Value, a10Value) {
             if (!value || typeof value !== 'string') return;
             const clean = value.trim();
             if (!clean) return;
@@ -3818,12 +3824,17 @@
             const cleanA2 = (a2Value !== undefined && a2Value !== null) ? String(a2Value).trim() : '';
             const cleanA3 = (a3Value !== undefined && a3Value !== null) ? String(a3Value).trim() : '';
             const cleanA9 = (a9Value !== undefined && a9Value !== null) ? String(a9Value).trim() : '';
+            const cleanA10 = (a10Value !== undefined && a10Value !== null) ? String(a10Value).trim() : '';
             const saved = loadSavedA8Values();
-            if (saved.some(item => item.value === clean)) {
-                showFlashMessage('Already saved');
+            const existing = saved.find(item => item.value === clean);
+            if (existing) {
+                existing.a10 = cleanA10;
+                saveSavedA8Values(saved);
+                renderSavedA8List();
+                showFlashMessage('A10 detail updated');
                 return;
             }
-            saved.unshift({ value: clean, a1: cleanA1, a2: cleanA2, a3: cleanA3, a9: cleanA9 });
+            saved.unshift({ value: clean, a1: cleanA1, a2: cleanA2, a3: cleanA3, a9: cleanA9, a10: cleanA10 });
             saveSavedA8Values(saved);
             renderSavedA8List();
             showFlashMessage('A8 saved');
@@ -6659,7 +6670,7 @@
             'Search A8, A3, or A10...':'ابحث عن A8 أو A3 أو A10...',
             'Search by A8 ID, Name, Amount, or Date...':'ابحث برقم A8 أو الاسم أو المبلغ أو التاريخ...',
             'Enter Arabic name or expression...':'أدخل الاسم أو العبارة...', 'Next':'التالي',
-            'PNG':'PNG', 'BG':'الخلفية', 'History 0':'السجل 0', 'No saved A8 yet. Use the heart on the canvas.':'لا توجد قيم A8 محفوظة بعد. استخدم القلب على مساحة العمل.'
+            'PNG':'PNG', 'BG':'الاعدادات', 'History 0':'السجل 0', '.':' .'
         };
         const langSelect = document.getElementById('appLanguageSelect');
         if (!langSelect) return;
