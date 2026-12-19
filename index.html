@@ -550,9 +550,9 @@
         }
         .a9-opt-btn:active { background: var(--bg-control-hover); transform: scale(0.90); }
         .a9-menu-dropdown {
-            position: absolute;
-            top: calc(100% + 4px);
-            right: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
             background: var(--bg-surface);
             border: 1px solid var(--accent);
             border-radius: var(--radius-md);
@@ -560,7 +560,12 @@
             z-index: 105;
             box-shadow: 0 8px 24px rgba(0,0,0,0.8);
             width: 220px;
-            overflow: hidden;
+            max-height: 50vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y;
         }
         .a9-menu-dropdown.show { display: block; }
         .a9-option-item {
@@ -818,100 +823,7 @@
             font-size: 15px;
             font-weight: 900;
         }
-        .mask-ruler {
-            position: absolute;
-            width: 22px;
-            height: 22px;
-            background: #000000;
-            cursor: ns-resize;
-            z-index: 50;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            box-shadow: 0 0 0 2px rgba(255, 204, 0, 0.7), 0 2px 12px rgba(0,0,0,0.9);
-            transition: background 0.15s ease, box-shadow 0.15s ease;
-            transform-origin: center center;
-            border-radius: 4px;
-        }
-        .mask-ruler:active { background: #1a1a1a; }
-        .mask-ruler.mask-active {
-            background: #1a1a1a;
-            box-shadow: 0 0 0 2px rgba(255, 204, 0, 1), 0 0 20px rgba(255,204,0,0.5), 0 2px 12px rgba(0,0,0,0.9);
-        }
-        .mask-ruler::before {
-            content: '';
-            position: absolute;
-            left: 0; right: 0; top: 0;
-            height: 3px;
-            background: repeating-linear-gradient(to right, var(--accent) 0px, var(--accent) 3px, transparent 3px, transparent 8px);
-            opacity: 0.95;
-            border-radius: 4px 4px 0 0;
-        }
-        .mask-ruler::after {
-            content: '';
-            position: absolute;
-            left: 0; right: 0; bottom: 0;
-            height: 3px;
-            background: repeating-linear-gradient(to right, var(--accent) 0px, var(--accent) 3px, transparent 3px, transparent 8px);
-            opacity: 0.95;
-            border-radius: 0 0 4px 4px;
-        }
-        .mask-ruler-grip {
-            display: flex;
-            gap: 3px;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-        }
-        .mask-ruler-grip span {
-            display: block;
-            width: 3px;
-            height: 3px;
-            border-radius: 50%;
-            background: var(--accent);
-            opacity: 0.95;
-        }
-        .mask-rotate-center {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) scale(0.6);
-            width: 30px;
-            height: 30px;
-            background: var(--accent);
-            color: #111;
-            border: 2px solid #111;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 60;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.8), 0 0 16px rgba(255,204,0,0.6);
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-user-select: none;
-            line-height: 1;
-            padding: 0;
-            min-height: auto;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-        .mask-ruler.mask-active .mask-rotate-center {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translate(-50%, -50%) scale(1);
-        }
-        .mask-rotate-center:active {
-            background: #e6b800;
-            transform: translate(-50%, -50%) scale(0.9);
-        }
+
         .heart-btn {
             position: fixed;
             top: 50vh;
@@ -2178,7 +2090,7 @@
         .pr-confirm-box { width:min(360px, 100%); padding:26px 22px 20px; border:1px solid rgba(255,204,0,.65); border-radius:18px; background:linear-gradient(145deg,#222218,#10100d); box-shadow:0 18px 55px rgba(0,0,0,.8),0 0 24px rgba(255,204,0,.14); text-align:center; animation:prConfirmIn .22s ease-out; }
         @keyframes prConfirmIn { from { opacity:0; transform:translateY(10px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
         .pr-confirm-icon { width:48px; height:48px; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; border-radius:50%; color:#ffcc00; background:rgba(255,204,0,.12); border:1px solid rgba(255,204,0,.4); font-size:25px; font-weight:900; }
-        .pr-confirm-text { margin:0 0 22px; color:#fff; font-size:1.12rem; font-weight:800; letter-spacing:.01em; }
+        .pr-confirm-text { margin:0 0 22px; color:#fff; font-size:1.02rem; font-weight:800; letter-spacing:.01em; white-space:pre-line; line-height:1.55; }
         .pr-confirm-actions { display:flex; gap:10px; }
         .pr-confirm-actions button { flex:1; min-height:44px; font-weight:800; }
         .pr-confirm-actions .pr-cancel { background:#303027; border:1px solid rgba(255,255,255,.12); color:#eee; }
@@ -2510,7 +2422,7 @@
             </div>
         </div>
 
-        <div class="section-card">
+        <div class="section-card" id="calculatedMatrixLayersSection">
             <div class="layers-header-row">
                 <h3>Calculated Matrix Layers</h3>
                 <button class="layers-collapse-btn" id="layersCollapseBtn" title="Collapse/expand layers list">
@@ -3542,7 +3454,6 @@
                 el.style.lineHeight = layer.lineHeight || 1.2;
                 positionElement(el, px, py);
             });
-            positionMaskRuler();
             updateTotalLabel();
             positionMultiMoveDpad();
         }
@@ -3961,147 +3872,6 @@
             } else {
                 a9El.classList.remove('a9-shine');
             }
-        }
-
-        let maskRulerY = null;
-        let maskRulerAngle = 0;
-        let maskActive = false;
-
-        function ensureMaskRulerExists() {
-            let ruler = document.getElementById('maskRuler');
-            if (ruler) return ruler;
-            ruler = document.createElement('div');
-            ruler.id = 'maskRuler';
-            ruler.className = 'mask-ruler';
-            ruler.innerHTML = '<div class="mask-ruler-grip"><span></span><span></span><span></span></div>';
-
-            const rotateCenter = document.createElement('button');
-            rotateCenter.className = 'mask-rotate-center';
-            rotateCenter.innerHTML = '↻';
-            rotateCenter.title = 'Rotate 180°';
-            rotateCenter.addEventListener('mousedown', (e) => { e.stopPropagation(); });
-            rotateCenter.addEventListener('touchstart', (e) => { e.stopPropagation(); }, { passive: true });
-            rotateCenter.addEventListener('click', (e) => {
-                e.stopPropagation();
-                rotateMask(180);
-            });
-            ruler.appendChild(rotateCenter);
-
-            container.appendChild(ruler);
-            attachMaskRulerDrag(ruler);
-
-            if (maskRulerY == null) {
-                maskRulerY = Math.round(canvas.height / 2);
-            }
-            positionMaskRuler();
-            renderCanvas();
-            return ruler;
-        }
-
-        function rotateMask(delta) {
-            maskRulerAngle = (maskRulerAngle + delta) % 360;
-            positionMaskRuler();
-            renderCanvas();
-            applyA9Shine();
-            saveProject();
-        }
-
-        function setMaskActive(active) {
-            maskActive = active;
-            const ruler = document.getElementById('maskRuler');
-            if (ruler) {
-                if (active) ruler.classList.add('mask-active');
-                else ruler.classList.remove('mask-active');
-            }
-        }
-
-        function attachMaskRulerDrag(ruler) {
-            let dragging = false;
-            let startClientY = 0;
-            let startCanvasY = 0;
-            let pendingY = null;
-            let moved = false;
-
-            const onDown = (clientY) => {
-                dragging = true;
-                moved = false;
-                startClientY = clientY;
-                startCanvasY = (maskRulerY == null) ? 0 : maskRulerY;
-                setMaskActive(true);
-            };
-            const onMove = (clientY) => {
-                if (!dragging) return;
-                const scale = getScale();
-                if (!scale) return;
-                const deltaCanvas = (clientY - startClientY) / scale;
-                if (Math.abs(deltaCanvas) > 0.5) moved = true;
-                let newY = startCanvasY + deltaCanvas;
-                if (newY < 0) newY = 0;
-                if (newY > canvas.height - 2) newY = canvas.height - 2;
-                maskRulerY = newY;
-                pendingY = newY;
-                if (!rafPending) {
-                    rafPending = true;
-                    requestAnimationFrame(() => {
-                        positionMaskRuler();
-                        if (pendingY !== null) {
-                            renderCanvas();
-                            applyA9Shine();
-                            pendingY = null;
-                        }
-                        rafPending = false;
-                    });
-                }
-            };
-            const onUp = () => {
-                if (dragging) {
-                    dragging = false;
-                    saveProject();
-                }
-            };
-
-            ruler.addEventListener('mousedown', (e) => {
-                if (e.target.classList.contains('mask-rotate-center')) return;
-                e.preventDefault();
-                onDown(e.clientY);
-            });
-            ruler.addEventListener('touchstart', (e) => {
-                if (e.target.classList.contains('mask-rotate-center')) return;
-                if (e.touches.length === 1) { e.preventDefault(); onDown(e.touches[0].clientY); }
-            }, { passive: false });
-
-            window.addEventListener('mousemove', (e) => onMove(e.clientY));
-            window.addEventListener('touchmove', (e) => {
-                if (dragging && e.touches.length === 1) { e.preventDefault(); onMove(e.touches[0].clientY); }
-            }, { passive: false });
-
-            window.addEventListener('mouseup', onUp);
-            window.addEventListener('touchend', onUp);
-            window.addEventListener('touchcancel', onUp);
-
-            const outsideHandler = (e) => {
-                const r = document.getElementById('maskRuler');
-                if (!r) return;
-                if (!r.contains(e.target)) {
-                    setMaskActive(false);
-                }
-            };
-            document.addEventListener('mousedown', outsideHandler);
-            document.addEventListener('touchstart', outsideHandler, { passive: true });
-        }
-
-        function positionMaskRuler() {
-            const ruler = document.getElementById('maskRuler');
-            if (!ruler) return;
-            if (maskRulerY == null) {
-                ruler.style.display = 'none';
-                return;
-            }
-            const scale = getScale();
-            ruler.style.display = 'flex';
-            ruler.style.top = (maskRulerY * scale) + 'px';
-            ruler.style.left = '50%';
-            ruler.style.transform = `translateX(-50%) rotate(${maskRulerAngle}deg)`;
         }
 
         let _flashTimer = null;
@@ -4557,8 +4327,6 @@
         let project = {
             bgImage: null,
             layers: [],
-            maskRulerY: null,
-            maskRulerAngle: 0
         };
         
         let selectedLayerId = null;
@@ -5114,7 +4882,6 @@
             if (saved) loadProjectFromData(saved);
             else renderCanvas();
             
-            ensureMaskRulerExists();
             ensureTotalLabelExists();
             applyAppBorderAndShine();
             updateTotalLabel();
@@ -5179,8 +4946,6 @@
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(() => {
                 try {
-                    project.maskRulerY = maskRulerY;
-                    project.maskRulerAngle = maskRulerAngle;
                     localStorage.setItem('bee72342368/formula_photo_studio_v4', JSON.stringify(project));
                 }
                 catch(e) { console.error("Local storage sync error:", e); }
@@ -5190,8 +4955,6 @@
         function loadProjectFromData(jsonString) {
             try {
                 project = JSON.parse(jsonString);
-                maskRulerY = (project.maskRulerY !== undefined && project.maskRulerY !== null) ? project.maskRulerY : null;
-                maskRulerAngle = (project.maskRulerAngle !== undefined && project.maskRulerAngle !== null) ? project.maskRulerAngle : 0;
                 project.layers.forEach(layer => {
                     if (typeof layer.hiddenX !== 'number') layer.hiddenX = layer.x;
                     if (typeof layer.hiddenY !== 'number') layer.hiddenY = layer.y;
@@ -5218,8 +4981,7 @@
                         rebuildHTMLLayers();
                         applyA9A10StrictFit();
                         updateAllFormulas();
-                        ensureMaskRulerExists();
-                        ensureTotalLabelExists();
+                                    ensureTotalLabelExists();
                         applyAppBorderAndShine();
                         updateTotalLabel();
                         applyA9Shine();
@@ -5229,8 +4991,7 @@
                     rebuildHTMLLayers();
                     applyA9A10StrictFit();
                     updateAllFormulas();
-                    ensureMaskRulerExists();
-                    ensureTotalLabelExists();
+                            ensureTotalLabelExists();
                     applyAppBorderAndShine();
                     updateTotalLabel();
                     applyA9Shine();
@@ -5240,8 +5001,6 @@
         }
 
         document.getElementById('saveProjectFile').addEventListener('click', async () => {
-            project.maskRulerY = maskRulerY;
-            project.maskRulerAngle = maskRulerAngle;
             if (window.showOpenFilePicker && projectFileHandle) {
                 try {
                     const options = { mode: 'readwrite' };
@@ -5307,13 +5066,11 @@
                 project.bgImage = event.target.result;
                 baseImgObj.src = event.target.result;
                 baseImgObj.onload = () => {
-                    if (maskRulerY != null && maskRulerY > baseImgObj.height) maskRulerY = baseImgObj.height / 2;
                     renderCanvas();
                     rebuildHTMLLayers();
                     applyA9A10StrictFit();
                     updateAllFormulas();
-                    ensureMaskRulerExists();
-                    applyAppBorderAndShine();
+                            applyAppBorderAndShine();
                     updateTotalLabel();
                     applyA9Shine();
                     saveProject();
@@ -5374,16 +5131,6 @@
                 canvas.height = h;
                 ctx.fillStyle = "#000000";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
-            }
-
-            if (maskRulerY != null && maskRulerY < canvas.height) {
-                ctx.save();
-                ctx.translate(0, maskRulerY);
-                ctx.rotate(maskRulerAngle * Math.PI / 180);
-                const diagonal = Math.hypot(canvas.width, canvas.height);
-                ctx.fillStyle = "#000000";
-                ctx.fillRect(-diagonal, 0, diagonal * 2, diagonal);
-                ctx.restore();
             }
 
             applyPreviewZoom();
@@ -6417,7 +6164,6 @@
             link.href = dataUrl;
             link.click();
             renderCanvas();
-            positionMaskRuler();
             applyAppBorderAndShine();
             updateTotalLabel();
             applyA9Shine();
@@ -6468,8 +6214,7 @@
             });
             canvas.toBlob(async (blob) => {
                 renderCanvas();
-                positionMaskRuler();
-                applyAppBorderAndShine();
+                    applyAppBorderAndShine();
                 updateTotalLabel();
                 applyA9Shine();
                 if (!blob) return;
@@ -6502,7 +6247,24 @@
 
         document.getElementById('exportPng').addEventListener('click', () => flattenAndDownload('png'));
         const prConfirmOverlay = document.getElementById('prConfirmOverlay');
-        document.getElementById('exportJpg').addEventListener('click', () => prConfirmOverlay.classList.add('show'));
+        document.getElementById('exportJpg').addEventListener('click', () => {
+            const valueForLayer = (index) => {
+                const layer = project.layers && project.layers[index];
+                if (!layer) return '—';
+                const value = (parseFormula(layer.text) || '').toString().trim();
+                return value || '—';
+            };
+            const confirmationDetails = [
+                'يرجي التأكد من البيانات بحرص قبل الضغط علي ارسال طلب الدفع ',
+                '',
+                `A10= ${valueForLayer(9)}`,
+                `A8= ${valueForLayer(7)}`,
+                `A3= ${valueForLayer(2)}`,
+                `A5= ${valueForLayer(4)}`
+            ].join('\n');
+            document.getElementById('prConfirmText').textContent = confirmationDetails;
+            prConfirmOverlay.classList.add('show');
+        });
         document.getElementById('prConfirmCancel').addEventListener('click', () => prConfirmOverlay.classList.remove('show'));
         document.getElementById('prConfirmYes').addEventListener('click', () => {
             prConfirmOverlay.classList.remove('show');
@@ -6593,7 +6355,37 @@
 
         const a9OptBtn = document.getElementById('a9OptionsBtn');
         const a9MenuDropdown = document.getElementById('a9MenuDropdown');
-        a9OptBtn.addEventListener('click', (e) => { e.stopPropagation(); a9MenuDropdown.classList.toggle('show'); });
+        const positionA9Dropdown = () => {
+            const buttonRect = a9OptBtn.getBoundingClientRect();
+            const edgeGap = 8;
+            const gap = 4;
+            const menuWidth = Math.min(220, window.innerWidth - edgeGap * 2);
+            const belowSpace = Math.max(0, window.innerHeight - buttonRect.bottom - edgeGap - gap);
+            const aboveSpace = Math.max(0, buttonRect.top - edgeGap - gap);
+            const openUp = belowSpace < Math.min(a9MenuDropdown.scrollHeight, window.innerHeight * 0.5) && aboveSpace > belowSpace;
+            const availableSpace = Math.max(80, openUp ? aboveSpace : belowSpace);
+            const maxHeight = Math.min(window.innerHeight * 0.5, availableSpace);
+            const left = Math.max(edgeGap, Math.min(buttonRect.right - menuWidth, window.innerWidth - menuWidth - edgeGap));
+            a9MenuDropdown.style.width = menuWidth + 'px';
+            a9MenuDropdown.style.maxHeight = maxHeight + 'px';
+            a9MenuDropdown.style.left = left + 'px';
+            a9MenuDropdown.style.right = 'auto';
+            a9MenuDropdown.style.top = (openUp
+                ? Math.max(edgeGap, buttonRect.top - maxHeight - gap)
+                : buttonRect.bottom + gap) + 'px';
+        };
+        a9OptBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (a9MenuDropdown.classList.contains('show')) {
+                a9MenuDropdown.classList.remove('show');
+            } else {
+                a9MenuDropdown.classList.add('show');
+                positionA9Dropdown();
+            }
+        });
+        window.addEventListener('resize', () => {
+            if (a9MenuDropdown.classList.contains('show')) positionA9Dropdown();
+        });
         document.querySelectorAll('.a9-option-item').forEach(item => {
             item.addEventListener('click', (e) => {
                 const selectedVal = e.target.getAttribute('data-value');
@@ -6726,12 +6518,21 @@
         '#textEngineCard',
         '#paymentMethodCard',
         '#savedA8Section',
-        '#savedPairsSection'
+        '#savedPairsSection',
+        '#calculatedMatrixLayersSection'
     ];
     const panels = panelSelectors.map(selector => document.querySelector(selector)).filter(Boolean);
+    const scrollButtons = [
+        document.getElementById('fastScrollUpBtn'),
+        document.getElementById('fastScrollDownBtn'),
+        document.getElementById('heartSaveA8Btn'),
+        document.getElementById('jumpToSavedBtn'),
+        document.querySelector('.preview-controls')
+    ].filter(Boolean);
     const storageKey = 'beePayMarkedPanelsHidden';
     const applyState = hidden => {
         panels.forEach(panel => panel.classList.toggle('bulk-panels-hidden', hidden));
+        scrollButtons.forEach(btn => btn.classList.toggle('bulk-panels-hidden', hidden));
         button.textContent = hidden ? 'Show' : 'Hide';
         button.title = hidden ? 'Show marked panels' : 'Hide marked panels';
         button.setAttribute('aria-pressed', hidden ? 'true' : 'false');
